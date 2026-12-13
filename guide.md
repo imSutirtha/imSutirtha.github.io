@@ -15,8 +15,9 @@ imSutirtha.github.io/
 ├── .nojekyll                         # Lets GitHub Pages serve src/ and assets/ cleanly
 ├── assets/
 │   ├── og-preview.jpg                # 1200×630 share card (WhatsApp / LinkedIn / Twitter)
-│   ├── profile/avatar.jpg            # Your single local profile portrait
-│   └── projects/                     # Still JPEG banners + animated modal GIFs + raw shots
+│   ├── profile/avatar.png            # Your single local profile portrait
+│   ├── shots/                        # Compressed WebP app screenshots for uncropped modal galleries
+│   └── projects/                     # 1280×720 WebP banners + animated WebP modal previews
 └── src/
     ├── config/site.config.js         # ★ Single-place config: avatarSrc, titles, CLI stacks, roles, quotes
     ├── data/projects.data.js         # Project showcase metadata, highlights & screenshot paths
