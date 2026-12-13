@@ -17,7 +17,7 @@ export const SITE_CONFIG = {
   //      - Hero portrait frame (auto-cropped via CSS object-fit: cover)
   //      - Get In Touch profile avatar
   // --------------------------------------------------------------------------
-  avatarSrc: "assets/profile/avatar.jpg",
+  avatarSrc: "assets/profile/avatar.png",
   personName: "Sutirtha Guha Majumder",
   shortName: "Sutirtha",
 
