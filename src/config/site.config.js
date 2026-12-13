@@ -32,9 +32,9 @@ export const SITE_CONFIG = {
     "Explore Sutirtha Guha Majumder's Android systems, Spring Boot APIs, and interactive software engineering builds.",
 
   email: "iamsgm10@gmail.com",
-  // Optional: Paste a Formspree endpoint (e.g. "https://formspree.io/f/xxxxxx")
-  // to submit contact messages via POST; leave empty to use smart mailto draft.
-  contactEndpoint: "",
+  // Free Formspree endpoint (e.g. "https://formspree.io/f/xxxxxx").
+  // Leave empty to use the pre-filled mailto: draft fallback.
+  contactEndpoint: "https://formspree.io/f/mqpbqqwd",
 
   // --------------------------------------------------------------------------
   // 3. MULTILINGUAL PRELOADER GREETINGS (8 Languages)
