@@ -68,16 +68,16 @@ export function initExperience() {
       document.getElementById("expImpactPanel").innerHTML = `
         <div>
           <div class="exp-impact-label">Verified Scope</div>
-          <div class="exp-metrics-grid" style="margin-top:10px;">
+          <div class="exp-metrics-grid" style="margin-top:8px;">
             ${ch.metrics.map(m => `<div class="exp-metric-box"><strong>${m.val}</strong><span>${m.lbl}</span></div>`).join("")}
           </div>
         </div>
         <div style="padding:14px 16px;border-radius:16px;background:var(--glass-inner);border:1px solid var(--hairline);font-size:0.87rem;line-height:1.58;color:var(--ink-2);">
-          <div class="exp-impact-label" style="margin-bottom:6px;">Role Summary</div>
+          <div class="exp-impact-label" style="margin-bottom:5px;">Role Summary</div>
           ${ch.summary}
         </div>
         <div>
-          <div class="exp-impact-label" style="margin-bottom:9px;">Core Stack &amp; Focus</div>
+          <div class="exp-impact-label" style="margin-bottom:8px;">Core Stack &amp; Focus</div>
           <div class="exp-stack-pills">${ch.stack.map(s => `<span>${s}</span>`).join("")}</div>
         </div>
       `;

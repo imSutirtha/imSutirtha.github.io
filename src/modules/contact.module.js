@@ -31,7 +31,21 @@ export function initContact() {
     if (!lbl) return;
     lbl.textContent = `Copied ${SITE_CONFIG.email} ✓`;
     setTimeout(() => {
-      lbl.textContent = `Copy ${SITE_CONFIG.email}`;
+      lbl.textContent = `${SITE_CONFIG.email}`;
+    }, 2400);
+  });
+
+    document.getElementById("copyPhoneChip")?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(SITE_CONFIG.phone);
+    } catch {
+      // Clipboard fallback ignored cleanly on restricted contexts
+    }
+    const lbl = document.getElementById("copyPhoneLabel");
+    if (!lbl) return;
+    lbl.textContent = `Copied ${SITE_CONFIG.phone} ✓`;
+    setTimeout(() => {
+      lbl.textContent = `${SITE_CONFIG.phone}`;
     }, 2400);
   });
 

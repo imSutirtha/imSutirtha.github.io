@@ -32,6 +32,7 @@ export const SITE_CONFIG = {
     "Explore Sutirtha Guha Majumder's Android systems, Spring Boot APIs, and interactive software engineering builds.",
 
   email: "iamsgm10@gmail.com",
+  phone: "+91 80162 84855",
   // Free Formspree endpoint (e.g. "https://formspree.io/f/xxxxxx").
   // Leave empty to use the pre-filled mailto: draft fallback.
   contactEndpoint: "https://formspree.io/f/mqpbqqwd",
