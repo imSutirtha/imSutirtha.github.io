@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Sutirtha Guha Majumder — Software Design Engineer</title>
+  <meta name="description" content="Portfolio of Sutirtha Guha Majumder — Software Design Engineer with 4+ years building offline-first native Android apps, Spring Boot REST APIs, and local-first tools." />
+  <meta name="author" content="Sutirtha Guha Majumder" />
+  <meta name="theme-color" content="#faf9f7" />
+
+  <!-- Open Graph / WhatsApp / LinkedIn / Discord Share Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://imsutirtha.github.io/" />
+  <meta property="og:site_name" content="Sutirtha Guha Majumder" />
+  <meta property="og:title" content="Sutirtha Guha Majumder — Software Design Engineer" />
+  <meta property="og:description" content="Android Application Developer &amp; Java Spring Boot Engineer · 4+ years shipping offline-first Android engines, Flutter apps, and backend APIs." />
+  <meta property="og:image" content="https://imsutirtha.github.io/assets/og-preview.jpg" />
+  <meta property="og:image:secure_url" content="https://imsutirtha.github.io/assets/og-preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Sutirtha Guha Majumder — Software Design Engineer Portfolio Preview" />
+
+  <!-- Twitter / X Link Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sutirtha Guha Majumder — Software Design Engineer" />
+  <meta name="twitter:description" content="4+ years shipping offline-first Android apps, Android TV interfaces, Flutter tools, and Java Spring Boot APIs." />
+  <meta name="twitter:image" content="https://imsutirtha.github.io/assets/og-preview.jpg" />
+
+  <!-- Single-Source Profile Favicon (Updated dynamically by themeAndTabs.module.js) -->
+  <link id="favicon" rel="icon" type="image/jpeg" href="assets/profile/avatar.jpg" />
+  <link rel="apple-touch-icon" href="assets/profile/avatar.jpg" />
+
+  <!-- Google Fonts & Material Symbols (Light / Dark Mode + Navigation Icons) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_upward,light_mode,mode_night" />
+
+  <!-- Modular Portfolio Stylesheets -->
+  <link rel="stylesheet" href="src/styles/tokens.css" />
+  <link rel="stylesheet" href="src/styles/glass-nav.css" />
+  <link rel="stylesheet" href="src/styles/sections.css" />
+</head>
+<body oncontextmenu="return false">
+  <!-- SDF Optical Liquid-Glass Chromatic Refraction Filters -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="liquid-glass-topbar" x="-4%" y="-14%" width="108%" height="128%" color-interpolation-filters="sRGB">
+        <feImage id="lgDispTop" x="0%" y="0%" width="100%" height="100%" preserveAspectRatio="none" result="disp" />
+        <feDisplacementMap in="SourceGraphic" in2="disp" scale="24" xChannelSelector="R" yChannelSelector="G" result="refR" />
+        <feDisplacementMap in="SourceGraphic" in2="disp" scale="18" xChannelSelector="R" yChannelSelector="G" result="refG" />
+        <feDisplacementMap in="SourceGraphic" in2="disp" scale="12" xChannelSelector="R" yChannelSelector="G" result="refB" />
+        <feColorMatrix in="refR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanR" />
+        <feColorMatrix in="refG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanG" />
+        <feColorMatrix in="refB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="chanB" />
+        <feBlend in="chanR" in2="chanG" mode="screen" result="rg" />
+        <feBlend in="rg" in2="chanB" mode="screen" result="dispersed" />
+        <feComposite in="dispersed" in2="SourceGraphic" operator="in" />
+      </filter>
+      <filter id="liquid-glass-bottombar" x="-6%" y="-14%" width="112%" height="128%" color-interpolation-filters="sRGB">
+        <feImage id="lgDispBot" x="0%" y="0%" width="100%" height="100%" preserveAspectRatio="none" result="disp" />
+        <feDisplacementMap in="SourceGraphic" in2="disp" scale="22" xChannelSelector="R" yChannelSelector="G" result="refR" />
+        <feDisplacementMap in="SourceGraphic" in2="disp" scale="16" xChannelSelector="R" yChannelSelector="G" result="refG" />
+        <feDisplacementMap in="SourceGraphic" in2="disp" scale="10" xChannelSelector="R" yChannelSelector="G" result="refB" />
+        <feColorMatrix in="refR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanR" />
+        <feColorMatrix in="refG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanG" />
+        <feColorMatrix in="refB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="chanB" />
+        <feBlend in="chanR" in2="chanG" mode="screen" result="rg" />
+        <feBlend in="rg" in2="chanB" mode="screen" result="dispersed" />
+        <feComposite in="dispersed" in2="SourceGraphic" operator="in" />
+      </filter>
+      <filter id="liquid-glass-fab" x="-14%" y="-14%" width="128%" height="128%" color-interpolation-filters="sRGB">
+        <feImage id="lgDispFab" x="0%" y="0%" width="100%" height="100%" preserveAspectRatio="none" result="disp" />
+        <feDisplacementMap in="SourceGraphic" in2="disp" scale="16" xChannelSelector="R" yChannelSelector="G" result="refR" />
+        <feDisplacementMap in="SourceGraphic" in2="disp" scale="12" xChannelSelector="R" yChannelSelector="G" result="refG" />
+        <feDisplacementMap in="SourceGraphic" in2="disp" scale="8" xChannelSelector="R" yChannelSelector="G" result="refB" />
+        <feColorMatrix in="refR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanR" />
+        <feColorMatrix in="refG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanG" />
+        <feColorMatrix in="refB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="chanB" />
+        <feBlend in="chanR" in2="chanG" mode="screen" result="rg" />
+        <feBlend in="rg" in2="chanB" mode="screen" result="dispersed" />
+        <feComposite in="dispersed" in2="SourceGraphic" operator="in" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Multilingual Hello Preloader -->
+  <div class="preloader" id="preloader" role="status" aria-label="Multilingual greeting">
+    <svg viewBox="0 0 1440 1060" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="preBg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:var(--pre-1)" />
+          <stop offset="50%" style="stop-color:var(--pre-2)" />
+          <stop offset="100%" style="stop-color:var(--pre-3)" />
+        </linearGradient>
+      </defs>
+      <path id="preloaderPath" fill="url(#preBg)" d="M0 0 L1440 0 L1440 820 Q720 1060 0 820 Z"></path>
+    </svg>
+    <div class="preloader-word">
+      <span class="preloader-dot"></span>
+      <span id="helloWord">Hello</span>
+    </div>
+  </div>
+
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <!-- Always-Visible Theme Toggle & Dynamic Go-To-Top Floating Controls -->
+  <div class="theme-fab-wrap">
+    <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle light or dark theme" title="Switch Light / Dark theme">
+      <span class="material-symbols-outlined" id="themeIcon">mode_night</span>
+    </button>
+  </div>
+  <div class="go-top-wrap">
+    <button type="button" class="go-top-btn" id="goTopBtn" aria-label="Scroll back to top" title="Go to top">
+      <span class="material-symbols-outlined">arrow_upward</span>
+    </button>
+  </div>
+
+  <!-- Desktop Liquid Glass Top Navigation -->
+  <div class="top-nav-wrap">
+    <nav class="liquid-bar" id="topNav" aria-label="Primary navigation">
+      <a href="#hero" class="nav-brand">
+        <img class="nav-avatar" data-avatar src="assets/profile/avatar.jpg" alt="Sutirtha Guha Majumder" />
+        <span>Sutirtha</span>
+      </a>
+      <div class="nav-items" id="navItems">
+        <div class="nav-glass-pill" id="navPill"></div>
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#terminal" class="nav-link">Stack</a>
+        <a href="#production" class="nav-link">Production</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#github" class="nav-link">GitHub</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Mobile Compact Top Brand Badge -->
+  <div class="mobile-top-utility">
+    <a href="#hero" class="liquid-bar mobile-brand-pill">
+      <img class="nav-avatar" data-avatar src="assets/profile/avatar.jpg" alt="Sutirtha Guha Majumder" />
+      <span style="font-family:var(--font-display);font-weight:700;font-size:0.86rem;">Sutirtha</span>
+    </a>
+  </div>
+
+  <!-- Mobile Bottom Mode Pill Dock -->
+  <div class="ios-camera-dock-wrap" aria-label="Mobile navigation bar">
+    <div class="liquid-bar ios-camera-dock" id="mobileCamDock">
+      <div class="ios-camera-scroller" id="mobileCamScroller">
+        <div class="cam-glass-pill" id="camPill" aria-hidden="true"></div>
+        <a href="#hero" class="cam-mode active" data-sec="hero">Home</a>
+        <a href="#terminal" class="cam-mode" data-sec="terminal">Stack</a>
+        <a href="#production" class="cam-mode" data-sec="production">Work</a>
+        <a href="#experience" class="cam-mode" data-sec="experience">Experience</a>
+        <a href="#education" class="cam-mode" data-sec="education">Education</a>
+        <a href="#projects" class="cam-mode" data-sec="projects">Projects</a>
+        <a href="#github" class="cam-mode" data-sec="github">GitHub</a>
+        <a href="#contact" class="cam-mode" data-sec="contact">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vertical Section Progress Rail -->
+  <aside class="onboarding-rail" aria-label="Section progress">
+    <a href="#hero" class="rail-dot active" data-sec="hero" data-label="01 · Intro"></a>
+    <a href="#terminal" class="rail-dot" data-sec="terminal" data-label="02 · Stack"></a>
+    <a href="#production" class="rail-dot" data-sec="production" data-label="03 · Production"></a>
+    <a href="#experience" class="rail-dot" data-sec="experience" data-label="04 · Experience"></a>
+    <a href="#education" class="rail-dot" data-sec="education" data-label="05 · Education"></a>
+    <a href="#projects" class="rail-dot" data-sec="projects" data-label="06 · Projects"></a>
+    <a href="#github" class="rail-dot" data-sec="github" data-label="07 · GitHub"></a>
+    <a href="#contact" class="rail-dot" data-sec="contact" data-label="08 · Contact"></a>
+  </aside>
+
+  <main class="container">
+    <!-- 01. HERO -->
+    <section id="hero" class="hero-section" data-track="hero">
+      <div class="glass-card hero-stage">
+        <svg class="hero-waves" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="pw1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.44" />
+              <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.48" />
+              <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0.40" />
+            </linearGradient>
+            <linearGradient id="pw2" x1="100%" y1="0%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#f9a8d4" stop-opacity="0.42" />
+              <stop offset="50%" stop-color="#fcd34d" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#a5b4fc" stop-opacity="0.42" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#pw1)" d="M0 0 L0 220 Q300 305 600 235 T1200 255 L1200 0 Z">
+            <animate attributeName="d" dur="12s" repeatCount="indefinite"
+              calcMode="spline" keyTimes="0;0.333;0.667;1"
+              keySplines="0.2 0 0.2 1;0.2 0 0.2 1;0.2 0 0.2 1"
+              values="M0 0 L0 220 Q300 305 600 235 T1200 255 L1200 0 Z;
+                      M0 0 L0 275 Q300 205 600 290 T1200 215 L1200 0 Z;
+                      M0 0 L0 245 Q300 315 600 220 T1200 280 L1200 0 Z;
+                      M0 0 L0 220 Q300 305 600 235 T1200 255 L1200 0 Z" />
+          </path>
+          <path fill="url(#pw2)" d="M0 420 L0 265 Q320 195 620 285 T1200 240 L1200 420 Z">
+            <animate attributeName="d" dur="15s" begin="-4s" repeatCount="indefinite"
+              calcMode="spline" keyTimes="0;0.333;0.667;1"
+              keySplines="0.2 0 0.2 1;0.2 0 0.2 1;0.2 0 0.2 1"
+              values="M0 420 L0 265 Q320 195 620 285 T1200 240 L1200 420 Z;
+                      M0 420 L0 305 Q320 260 620 215 T1200 285 L1200 420 Z;
+                      M0 420 L0 235 Q320 310 620 265 T1200 220 L1200 420 Z;
+                      M0 420 L0 265 Q320 195 620 285 T1200 240 L1200 420 Z" />
+          </path>
+        </svg>
+
+        <div class="hero-grid">
+          <div>
+            <div class="status-pill">
+              <span class="live-dot"></span>
+              <span>SOFTWARE DESIGN ENGINEER · KOLKATA</span>
+            </div>
+
+            <h1 class="hero-title">Sutirtha Guha Majumder</h1>
+
+            <div class="hero-roles">
+              <span>Android Application Developer</span>
+              <span class="role-chip">Java · REST APIs · Spring Boot · Flutter</span>
+            </div>
+
+            <p class="hero-summary">
+              Engineering resilient mobile and backend software backed by four years of production ownership — from offline-first Android engines handling 5,000+ daily field records to air-gapped media vaults, Flutter utility suites, and layered Spring Boot APIs.
+            </p>
+
+            <div class="hero-metrics">
+              <div class="h-stat"><strong>4+ Years</strong><span>Production Ownership</span></div>
+              <div class="h-stat"><strong>5,000+</strong><span>Daily Survey Records</span></div>
+              <div class="h-stat"><strong>5K+</strong><span>Play Store Installs</span></div>
+              <div class="h-stat"><strong>4+ Devs</strong><span>Mentored &amp; QA Led</span></div>
+            </div>
+
+            <div class="cta-row">
+              <a href="#projects" class="btn-primary">
+                <span>Selected Craft</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a href="#contact" class="btn-soft">Get In Touch</a>
+              <a href="https://github.com/imSutirtha" target="_blank" rel="noreferrer" class="btn-soft">GitHub ↗</a>
+              <a href="https://linkedin.com/in/iamsutirtha" target="_blank" rel="noreferrer" class="btn-soft">LinkedIn ↗</a>
+            </div>
+          </div>
+
+          <div class="portrait-card">
+            <div class="portrait-frame">
+              <img data-avatar src="assets/profile/avatar.jpg" alt="Sutirtha Guha Majumder" />
+            </div>
+            <div class="portrait-foot">
+              <span><strong>Kolkata, India</strong> · IST</span>
+              <span class="avail-tag">Open to Collaborate</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. TECHNICAL STACK & TOOLING -->
+    <section id="terminal" data-track="terminal">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Engineering Capabilities</div>
+          <h2 class="sec-title">Technical Stack &amp; Tooling</h2>
+        </div>
+        <p class="sec-sub">Production languages, offline persistence architectures, Spring Boot backend systems, and release delivery pipelines.</p>
+      </div>
+
+      <div class="terminal-shell" id="terminalShell">
+        <div class="term-bar">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="mac-dots">
+              <span style="background:#fca5a5;"></span>
+              <span style="background:#fcd34d;"></span>
+              <span style="background:#86efac;"></span>
+            </div>
+            <span style="font-family:var(--font-mono);font-size:0.76rem;color:var(--ink-3);">sutirtha@dev — zsh</span>
+            <span class="term-auto-pill" id="termAutoLabel">● live</span>
+          </div>
+          <div class="term-tabs-viewport" id="termTabsViewport">
+            <div class="term-tabs" id="termTabs"></div>
+          </div>
+        </div>
+        <div class="term-body" id="termBody"></div>
+      </div>
+    </section>
+
+    <!-- 03. FIELD-TESTED PRODUCTION RELEASES -->
+    <section id="production" data-track="production">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Production Releases</div>
+          <h2 class="sec-title">Field-Tested Software</h2>
+        </div>
+        <p class="sec-sub">Applications architected, signed, and maintained across high-volume field operations, media streaming, and team platforms.</p>
+      </div>
+
+      <div class="prod-grid">
+        <article class="glass-card prod-card">
+          <div>
+            <span class="prod-tag">5,000+ daily records</span>
+            <h3>Food Price Survey</h3>
+            <p>Sole Android developer across two years serving 10–15 field surveyors. Engineered SQLite transactional seeding, offline draft persistence, upload retry reconciliation, and ZIP archive exports — evolving into FPS 2027 R1.</p>
+          </div>
+          <a class="prod-link" href="https://play.google.com/store/apps/details?id=com.trackbee.foodpricesurvey" target="_blank" rel="noreferrer">View on Google Play ↗</a>
+        </article>
+
+        <article class="glass-card prod-card">
+          <div>
+            <span class="prod-tag">5K+ Downloads</span>
+            <h3>TrackBee Survey Tool</h3>
+            <p>Dynamic branching questionnaires with GPS-tagged responses, runtime camera permission updates across Android OS versions, and rapid production hotfix cycles.</p>
+          </div>
+          <a class="prod-link" href="https://play.google.com/store/apps/details?id=com.trackbee&hl=en_IN" target="_blank" rel="noreferrer">View on Google Play ↗</a>
+        </article>
+
+        <article class="glass-card prod-card">
+          <div>
+            <span class="prod-tag">Production AAB</span>
+            <h3>SalesBeam</h3>
+            <p>Native Android video-engagement client engineered with Java, XML, ExoPlayer, OkHttp, WebView, Firebase, and Glide aligned cleanly with a Spring Boot backend.</p>
+          </div>
+          <a class="prod-link" href="https://play.google.com/store/apps/details?id=io.salesbeam.app" target="_blank" rel="noreferrer">View on Google Play ↗</a>
+        </article>
+
+        <article class="glass-card prod-card">
+          <div>
+            <span class="prod-tag">Live Web &amp; QA</span>
+            <h3>RomaScript Website</h3>
+            <p>Led QA triage and release readiness for the RomaScript platform while authoring and refining <strong>romascript.com</strong> through AI-assisted, human-validated delivery and product walkthrough videos.</p>
+          </div>
+          <a class="prod-link" href="https://romascript.com" target="_blank" rel="noreferrer">Visit romascript.com ↗</a>
+        </article>
+
+        <article class="glass-card prod-card">
+          <div>
+            <span class="prod-tag internal">Internal Client App</span>
+            <h3>Input Survey</h3>
+            <p>Offline-resilient multi-step agricultural data collection application written in native Java with conditional routing and embedded domain arithmetic formulas.</p>
+          </div>
+          <span style="font-size:0.8rem;color:var(--ink-3);">Enterprise Client Deployment</span>
+        </article>
+
+        <article class="glass-card prod-card">
+          <div>
+            <span class="prod-tag internal">Internal Suite</span>
+            <h3>Hybrid Attendance Tool</h3>
+            <p>Cross-scenario attendance capture and administrative review workflow built at ResearchRoma Analytics for distributed hybrid teams.</p>
+          </div>
+          <span style="font-size:0.8rem;color:var(--ink-3);">Internal Enterprise Platform</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04. PROFESSIONAL EXPERIENCE -->
+    <section id="experience" data-track="experience">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Career Progression</div>
+          <h2 class="sec-title">Professional Experience</h2>
+        </div>
+        <p class="sec-sub">Sequential engineering roles spanning offline field data systems, native Android releases, and cross-platform architecture.</p>
+      </div>
+
+      <div class="exp-track" id="expTrack">
+        <div class="glass-card exp-stage">
+          <div class="exp-header-row">
+            <div>
+              <h3 class="exp-role-title" id="expRole">Software Design Engineer</h3>
+              <div class="exp-org-sub" id="expOrg">ResearchRoma Analytics Pvt. Ltd. · Kolkata</div>
+            </div>
+            <span class="exp-duration-pill" id="expDuration">Jan 2025 – Present</span>
+          </div>
+
+          <div class="exp-body-grid" id="expBodyGrid">
+            <div class="exp-story-list" id="expStoryList"></div>
+            <div class="exp-impact-panel" id="expImpactPanel"></div>
+          </div>
+
+          <div class="exp-footer-nav">
+            <div class="exp-step-dots" id="expStepDots" aria-label="Experience chapter indicator">
+              <button type="button" class="exp-sdot active" data-step="0" aria-label="Software Design Engineer"></button>
+              <button type="button" class="exp-sdot" data-step="1" aria-label="Jr. Android Application Developer"></button>
+              <button type="button" class="exp-sdot" data-step="2" aria-label="Android App Development Intern"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. EDUCATION & LANGUAGES -->
+    <section id="education" data-track="education">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Academic Background</div>
+          <h2 class="sec-title">Education &amp; Languages</h2>
+        </div>
+        <p class="sec-sub">Formal electrical engineering foundation paired with continuous systems and mobile software engineering.</p>
+      </div>
+
+      <div class="edu-grid">
+        <article class="glass-card edu-card">
+          <div>
+            <div class="edu-head">
+              <div>
+                <h3 style="margin:0 0 6px;font-family:var(--font-display);font-size:1.55rem;font-weight:800;letter-spacing:-0.02em;">Bachelor of Technology (B. Tech.)</h3>
+                <div style="font-weight:600;color:var(--accent-1);font-size:1.02rem;">Electrical Engineering · Meghnad Saha Institute of Technology, Kolkata</div>
+              </div>
+              <span class="exp-duration-pill">Aug 2016 – May 2020</span>
+            </div>
+            <p style="margin:18px 0 0;font-size:0.96rem;line-height:1.7;color:var(--ink-2);">
+              Built a disciplined foundation in circuit analysis, control systems, and structured engineering diagnostics, applying that analytical rigor directly into mobile software architecture, deterministic offline persistence, and backend API design.
+            </p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="tag-float" style="background:var(--tag-mint-bg);color:var(--tag-mint-ink);padding:6px 12px;font-size:0.78rem;">GPA: 7.06 / 10</span>
+            <span class="tag-float" style="background:var(--tag-lav-bg);color:var(--tag-lav-ink);padding:6px 12px;font-size:0.78rem;">Kolkata, India</span>
+          </div>
+        </article>
+
+        <article class="glass-card edu-card">
+          <div>
+            <div class="exp-impact-label" style="margin-bottom:14px;">Spoken Languages</div>
+            <div class="edu-lang-list">
+              <div class="edu-lang-row"><strong>English</strong><span style="color:var(--ink-3);">Professional &amp; Technical</span></div>
+              <div class="edu-lang-row"><strong>Hindi</strong><span style="color:var(--ink-3);">Fluent</span></div>
+              <div class="edu-lang-row"><strong>Bengali</strong><span style="color:var(--ink-3);">Native</span></div>
+            </div>
+          </div>
+          <p style="margin:0;font-size:0.84rem;line-height:1.55;color:var(--ink-3);">
+            Multilingual fluency informs accessible UI design across regional products like Form Saathi (EN / HI / BN).
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 06. PROJECT SHOWCASE -->
+    <section id="projects" data-track="projects">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Selected Craft &amp; Labs</div>
+          <h2 class="sec-title">Project Showcase</h2>
+        </div>
+        <p class="sec-sub">Production mobile applications, Android TV interfaces, local-first vaults, and backend services.</p>
+      </div>
+
+      <div class="stage-viewport" id="stageViewport">
+        <div class="stage-track" id="stageTrack"></div>
+      </div>
+
+      <div class="stage-status">
+        <span id="stageFocusedName" style="font-weight:700;color:var(--ink-1);">Neo tvOS</span>
+      </div>
+    </section>
+
+    <!-- 07. GITHUB FOOTPRINT & ENGINEERING PRINCIPLE -->
+    <section id="github" data-track="github">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Engineering Footprint</div>
+          <h2 class="sec-title">GitHub &amp; Language Overview</h2>
+        </div>
+        <p class="sec-sub">Separating native Android platform delivery from Java Spring Boot backend engineering and cross-platform Flutter work.</p>
+      </div>
+
+      <div class="gh-grid">
+        <article class="glass-card gh-card">
+          <div>
+            <h3>Sutirtha's GitHub Stats</h3>
+            <div class="gh-mini">
+              <div class="gh-box"><strong>10+</strong><span>Flagship Builds</span></div>
+              <div class="gh-box"><strong>304</strong><span>Unit Tests (Neo tvOS)</span></div>
+              <div class="gh-box"><strong>JitPack</strong><span>1.0.0 Library</span></div>
+              <div class="gh-box"><strong>API 37</strong><span>Target Android SDK</span></div>
+            </div>
+          </div>
+          <div style="margin-top:14px;font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-3);">github.com/imSutirtha</div>
+        </article>
+
+        <article class="glass-card gh-card">
+          <div>
+            <h3>Sutirtha's Language Footprint</h3>
+            <div style="height:10px;border-radius:99px;overflow:hidden;display:flex;background:var(--hairline);margin-bottom:14px;">
+              <div style="width:42%;background:#10b981;"></div>
+              <div style="width:22%;background:#f59e0b;"></div>
+              <div style="width:18%;background:#0ea5e9;"></div>
+              <div style="width:10%;background:#8b5cf6;"></div>
+              <div style="width:8%;background:#f43f5e;"></div>
+            </div>
+            <div style="display:grid;gap:8px;">
+              <div class="lang-row"><span><i class="lang-dot" style="background:#10b981;"></i>Java · Android (SDK / SQLite / ExoPlayer)</span><strong>42%</strong></div>
+              <div class="lang-row"><span><i class="lang-dot" style="background:#f59e0b;"></i>Java · Spring Boot (REST / JPA / Security)</span><strong>22%</strong></div>
+              <div class="lang-row"><span><i class="lang-dot" style="background:#0ea5e9;"></i>Dart / Flutter (DimiBox)</span><strong>18%</strong></div>
+              <div class="lang-row"><span><i class="lang-dot" style="background:#8b5cf6;"></i>HTML / CSS / TypeScript</span><strong>10%</strong></div>
+              <div class="lang-row"><span><i class="lang-dot" style="background:#f43f5e;"></i>Shell / PowerShell</span><strong>8%</strong></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass-card gh-card">
+          <div>
+            <h3>Engineering Principle</h3>
+            <p id="devQuote" style="font-family:var(--font-serif);font-style:italic;font-size:1.34rem;line-height:1.48;margin:0 0 12px;color:var(--ink-1);"></p>
+          </div>
+          <span id="devQuoteAuthor" style="font-family:var(--font-mono);font-size:0.75rem;color:var(--accent-1);"></span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 08. GET IN TOUCH -->
+    <section id="contact" class="contact-section" data-track="contact">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Start a Conversation</div>
+          <h2 class="sec-title">Get In Touch</h2>
+        </div>
+        <p class="sec-sub">Open to Android engineering roles, Java / Spring Boot backend collaboration, and product architecture consulting.</p>
+      </div>
+
+      <div class="glass-card contact-shell">
+        <svg class="contact-aurora" viewBox="0 0 1200 620" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="ca1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.22" />
+              <stop offset="50%" stop-color="#fb923c" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#a855f7" stop-opacity="0.20" />
+            </linearGradient>
+            <linearGradient id="ca2" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.20" />
+              <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#f472b6" stop-opacity="0.18" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#ca1)" d="M-80 420 C 180 180, 440 520, 740 260 C 960 70, 1140 240, 1280 80 L 1280 620 L -80 620 Z">
+            <animate attributeName="d" dur="14s" repeatCount="indefinite"
+              calcMode="spline" keyTimes="0;0.333;0.667;1"
+              keySplines="0.25 0.1 0.25 1;0.25 0.1 0.25 1;0.25 0.1 0.25 1"
+              values="M-80 420 C 180 180, 440 520, 740 260 C 960 70, 1140 240, 1280 80 L 1280 620 L -80 620 Z;
+                      M-80 340 C 220 510, 500 120, 790 320 C 1000 450, 1140 160, 1280 230 L 1280 620 L -80 620 Z;
+                      M-80 470 C 200 250, 480 410, 760 150 C 960 10, 1120 310, 1280 140 L 1280 620 L -80 620 Z;
+                      M-80 420 C 180 180, 440 520, 740 260 C 960 70, 1140 240, 1280 80 L 1280 620 L -80 620 Z" />
+          </path>
+          <path fill="url(#ca2)" d="M-80 0 L 1280 0 L 1280 250 C 1020 390, 760 90, 460 320 C 240 480, 60 220, -80 330 Z">
+            <animate attributeName="d" dur="17s" begin="-5s" repeatCount="indefinite"
+              calcMode="spline" keyTimes="0;0.333;0.667;1"
+              keySplines="0.25 0.1 0.25 1;0.25 0.1 0.25 1;0.25 0.1 0.25 1"
+              values="M-80 0 L 1280 0 L 1280 250 C 1020 390, 760 90, 460 320 C 240 480, 60 220, -80 330 Z;
+                      M-80 0 L 1280 0 L 1280 190 C 980 80, 700 410, 420 190 C 210 30, 50 380, -80 250 Z;
+                      M-80 0 L 1280 0 L 1280 310 C 1040 160, 740 280, 480 380 C 250 470, 80 140, -80 210 Z;
+                      M-80 0 L 1280 0 L 1280 250 C 1020 390, 760 90, 460 320 C 240 480, 60 220, -80 330 Z" />
+          </path>
+          <ellipse cx="940" cy="180" rx="220" ry="120" fill="none" stroke="url(#ca1)" stroke-width="1.5" opacity="0.7">
+            <animateTransform attributeName="transform" type="rotate" from="0 940 180" to="360 940 180" dur="34s" repeatCount="indefinite" />
+          </ellipse>
+        </svg>
+
+        <div class="contact-left">
+          <div>
+            <div class="contact-person">
+              <img data-avatar src="assets/profile/avatar.jpg" alt="Sutirtha Guha Majumder" />
+              <div>
+                <div style="font-family:var(--font-display);font-weight:800;font-size:1.15rem;">Sutirtha Guha Majumder</div>
+                <div style="font-size:0.84rem;color:var(--ink-2);">Software Design Engineer · Kolkata (IST)</div>
+              </div>
+            </div>
+            <p style="margin:18px 0 0;font-size:0.95rem;line-height:1.68;color:var(--ink-2);">
+              Whether you are hiring for native Android development, designing resilient offline-first sync pipelines, or building layered Spring Boot APIs — feel free to reach out directly.
+            </p>
+          </div>
+
+          <div style="display:grid;gap:14px;">
+            <button type="button" class="c-chip" id="copyEmailChip" style="width:fit-content;">
+              <span>📋</span>
+              <span id="copyEmailLabel">Copy iamsgm10@gmail.com</span>
+            </button>
+            <div class="contact-chips">
+              <a class="c-chip" href="https://linkedin.com/in/iamsutirtha" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+              <a class="c-chip" href="https://github.com/imSutirtha" target="_blank" rel="noreferrer">GitHub ↗</a>
+              <a class="c-chip" href="https://instagram.com/iam_sgm_10" target="_blank" rel="noreferrer">Instagram ↗</a>
+              <a class="c-chip" href="https://paypal.me/iamsgm10?country.x=IN&locale.x=en_GB" target="_blank" rel="noreferrer">PayPal Support ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="field-wrap">
+            <label class="field-group" id="fgName">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <input type="text" id="cfName" placeholder="Full Name" aria-describedby="errName" required />
+            </label>
+            <div class="field-err" id="errName" aria-live="polite"></div>
+          </div>
+          <div class="field-wrap">
+            <label class="field-group" id="fgEmail">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <input type="email" id="cfEmail" placeholder="Email Address" aria-describedby="errEmail" required />
+            </label>
+            <div class="field-err" id="errEmail" aria-live="polite"></div>
+          </div>
+          <div class="field-wrap">
+            <label class="field-group" id="fgPhone">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <input type="tel" id="cfPhone" placeholder="Phone Number (Optional)" aria-describedby="errPhone" />
+            </label>
+            <div class="field-err" id="errPhone" aria-live="polite"></div>
+          </div>
+          <div class="field-wrap">
+            <label class="field-group area" id="fgMsg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-top:3px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <textarea id="cfMsg" placeholder="Share details about your role, project scope, or inquiry..." aria-describedby="errMsg" required></textarea>
+            </label>
+            <div class="field-err" id="errMsg" aria-live="polite"></div>
+          </div>
+          <div class="form-footer">
+            <span id="cfStatus" class="form-status-pill" aria-live="polite"></span>
+            <button type="submit" class="btn-primary">
+              <span>Send Message</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>© 2026 Sutirtha Guha Majumder · Kolkata, India</span>
+    </footer>
+  </main>
+
+  <!-- Case Study Popup Modal (Displays Animated HD GIF + Uncropped Screenshots) -->
+  <div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="glass-card modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <span class="tag-float" id="mVis" style="background:var(--tag-lav-bg);color:var(--tag-lav-ink);"></span>
+        <button type="button" class="btn-soft" id="mClose" style="padding:7px 14px;">Close (Esc)</button>
+      </div>
+      <div class="modal-shot"><img id="mImg" src="" alt="" /></div>
+      <h2 id="mTitle" style="margin:0 0 8px;font-family:var(--font-display);"></h2>
+      <p id="mDesc" style="margin:0 0 16px;color:var(--ink-2);line-height:1.68;"></p>
+      <div id="mHighlights" style="display:grid;gap:6px;margin-bottom:16px;font-size:0.9rem;color:var(--ink-2);"></div>
+      <div id="mGallery" class="modal-gallery" style="display:none;"></div>
+      <div id="mStack" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;"></div>
+      <div id="mLink"></div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

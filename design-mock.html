@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sutirtha Guha Majumder — Software Design Engineer · Android &amp; Java</title>
   <meta name="description" content="Portfolio of Sutirtha Guha Majumder — Software Design Engineer with 4+ years building offline-first native Android apps, Spring Boot REST APIs, and local-first software." />
+  <link id="favicon" rel="icon" type="image/png" href="" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=light_mode,mode_night" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;0,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_upward,light_mode,mode_night" />
   <style>
     /* ==========================================================================
        1. LIGHT (BRIGHT PASTEL) & DARK (OBSIDIAN GRAPHITE) THEME TOKENS
@@ -154,6 +155,7 @@
 
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; border: none; background: none; cursor: pointer; }
+    img { -webkit-user-drag: none; user-select: none; }
 
     .atmosphere {
       position: fixed;
@@ -354,9 +356,53 @@
       font-weight: 600;
       color: var(--ink-2);
       white-space: nowrap;
-      transition: color 0.2s ease;
+      transition: color 0.22s ease;
     }
     .nav-link:hover, .nav-link.active { color: var(--ink-1); }
+
+    /* Dynamic background-aware contrast overrides for navigation & floating pills */
+    .liquid-bar[data-tone="dark"] {
+      background: linear-gradient(135deg, rgba(14, 18, 32, 0.36) 0%, rgba(10, 14, 26, 0.16) 100%);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.34),
+        inset 0 2px 4px rgba(255, 255, 255, 0.28),
+        inset 0 -3px 8px rgba(255, 255, 255, 0.08);
+    }
+    .liquid-bar[data-tone="light"] {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.10) 100%);
+    }
+    .liquid-bar[data-tone="dark"] .nav-glass-pill,
+    .liquid-bar[data-tone="dark"] .cam-glass-pill {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.10));
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+    .liquid-bar[data-tone="light"] .nav-glass-pill,
+    .liquid-bar[data-tone="light"] .cam-glass-pill {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.30));
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+    .nav-brand[data-item-tone="dark"],
+    .mobile-brand-pill[data-item-tone="dark"],
+    .nav-link[data-item-tone="dark"],
+    .cam-mode[data-item-tone="dark"] {
+      color: rgba(241, 245, 249, 0.88);
+    }
+    .nav-link[data-item-tone="dark"]:hover,
+    .nav-link[data-item-tone="dark"].active,
+    .cam-mode[data-item-tone="dark"].active {
+      color: #ffffff;
+    }
+    .nav-brand[data-item-tone="light"],
+    .mobile-brand-pill[data-item-tone="light"],
+    .nav-link[data-item-tone="light"],
+    .cam-mode[data-item-tone="light"] {
+      color: #374151;
+    }
+    .nav-link[data-item-tone="light"]:hover,
+    .nav-link[data-item-tone="light"].active,
+    .cam-mode[data-item-tone="light"].active {
+      color: #0f172a;
+    }
 
     .theme-fab-wrap {
       position: fixed;
@@ -365,7 +411,15 @@
       z-index: 130;
       pointer-events: none;
     }
-    .theme-btn {
+    .go-top-wrap {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 130;
+      pointer-events: none;
+    }
+    .theme-btn,
+    .go-top-btn {
       pointer-events: auto;
       width: 40px;
       height: 40px;
@@ -381,10 +435,33 @@
         inset 0 2px 3px rgba(255, 255, 255, 0.85),
         inset 0 -2px 5px rgba(255, 255, 255, 0.18);
       color: var(--ink-1);
-      transition: transform 0.22s ease, background 0.25s ease;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, color 0.22s ease, opacity 0.28s ease;
       flex-shrink: 0;
     }
-    .theme-btn:hover { transform: scale(1.08); }
+    .go-top-btn {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px) scale(0.86);
+    }
+    .go-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+    .theme-btn[data-tone="dark"],
+    .go-top-btn[data-tone="dark"] {
+      color: #f8fafc;
+      background: rgba(15, 23, 42, 0.42);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .theme-btn[data-tone="light"],
+    .go-top-btn[data-tone="light"] {
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.34);
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+    .theme-btn:hover,
+    .go-top-btn.visible:hover { transform: translateY(-2px) scale(1.08); }
     .material-symbols-outlined {
       font-variation-settings: "FILL" 0, "wght" 450, "GRAD" 0, "opsz" 24;
       font-size: 20px;
@@ -1024,26 +1101,26 @@
     .stage-track.no-transition { transition: none !important; }
 
     .stage-slot {
-      flex: 0 0 370px;
-      width: 370px;
+      flex: 0 0 432px;
+      width: 432px;
       min-width: 0;
-      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.78s ease;
-      transform: scale(0.84);
-      opacity: 0.45;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.72s ease;
+      transform: scale(0.78);
+      opacity: 0.42;
       z-index: 1;
     }
     .stage-slot.is-side {
-      transform: scale(0.89);
-      opacity: 0.8;
+      transform: scale(0.84);
+      opacity: 0.80;
       z-index: 2;
     }
     .stage-slot.is-center {
-      transform: scale(1.09);
+      transform: scale(1);
       opacity: 1;
       z-index: 6;
     }
 
-    /* 3D Hover Tilt Layer Inside Each Slot */
+    /* 3D Hover Tilt Layer Inside Each Slot (Zero upscaling blur at 1:1 scale) */
     .project-tilt-card {
       position: relative;
       width: 100%;
@@ -1052,8 +1129,7 @@
       overflow: hidden;
       border: 1.5px solid var(--glass-border);
       box-shadow: 0 18px 44px rgba(15, 23, 42, 0.14);
-      will-change: transform;
-      transform: perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1);
+      transform: perspective(1100px) rotateX(0deg) rotateY(0deg);
       transition: transform 280ms cubic-bezier(0.03, 0.98, 0.52, 0.99), box-shadow 280ms ease;
       cursor: pointer;
     }
@@ -1165,16 +1241,33 @@
        ========================================================================== */
     .contact-section { padding: 56px 0 108px; }
     .contact-shell {
+      position: relative;
+      overflow: hidden;
       padding: clamp(28px, 4vw, 46px);
       display: grid;
       grid-template-columns: 0.92fr 1.08fr;
       gap: 36px;
       align-items: stretch;
     }
+    .contact-aurora {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.88;
+    }
+    .contact-left, .contact-form {
+      position: relative;
+      z-index: 2;
+    }
     .contact-left {
       padding: 26px;
       border-radius: 22px;
       background: var(--contact-left-bg);
+      backdrop-filter: blur(18px) saturate(185%);
+      -webkit-backdrop-filter: blur(18px) saturate(185%);
       border: 1px solid var(--glass-border);
       display: flex;
       flex-direction: column;
@@ -1239,26 +1332,48 @@
       font: inherit; font-size: 0.94rem; color: var(--ink-1); resize: vertical;
     }
     .field-group textarea { min-height: 112px; }
-    .form-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+    .form-footer {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      margin-top: 4px;
+    }
+    .form-footer .btn-primary {
+      justify-self: end;
+      white-space: nowrap;
+    }
     .form-status-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
+      min-width: 0;
       font-size: 0.82rem;
       font-weight: 600;
       color: var(--accent-teal);
+      line-height: 1.4;
     }
     .form-status-pill.is-err { color: #be123c; }
     [data-theme="dark"] .form-status-pill.is-err { color: #fda4af; }
 
-    /* Case Study Modal */
+    /* Case Study Modal (Backdrop stays wheel/scroll transparent so underlying page remains scrollable) */
     .modal-bg {
       position: fixed; inset: 0; z-index: 220;
-      background: rgba(15, 23, 42, 0.48); backdrop-filter: blur(8px);
+      background: rgba(15, 23, 42, 0.34); backdrop-filter: blur(6px);
       display: none; align-items: center; justify-content: center; padding: 20px;
+      pointer-events: none;
     }
     .modal-bg.open { display: flex; }
-    .modal-box { width: min(760px, 100%); max-height: 92vh; overflow-y: auto; padding: 22px 26px; background: var(--modal-bg); }
+    .modal-box {
+      pointer-events: auto;
+      overscroll-behavior: auto;
+      width: min(760px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px 26px;
+      background: var(--modal-bg);
+      box-shadow: 0 36px 96px rgba(0, 0, 0, 0.34);
+    }
     .modal-shot { width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #070b12; border: 1px solid var(--hairline); margin-bottom: 16px; }
     .modal-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .modal-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
@@ -1288,10 +1403,11 @@
       .exp-duration-pill { padding: 5px 10px; font-size: 0.72rem; }
       .exp-point { padding: 10px 12px; font-size: 0.83rem; line-height: 1.44; }
       .exp-impact-panel { padding: 14px; gap: 10px; }
-      .stage-slot { flex: 0 0 320px; width: 320px; }
+      .stage-slot { flex: 0 0 340px; width: 340px; }
     }
 
     @media (max-width: 900px) {
+      .go-top-wrap { right: 16px; bottom: 72px; }
       /* Hide wide desktop top nav; keep mobile brand pill + always-visible theme FAB + endless-horizon 3-item bottom pill */
       .top-nav-wrap { display: none; }
       .hero-section { padding-top: 76px; }
@@ -1410,7 +1526,9 @@
 
     @media (max-width: 640px) {
       .term-row { grid-template-columns: 1fr; gap: 2px; }
-      .stage-slot { flex: 0 0 min(244px, 66vw); width: min(244px, 66vw); }
+      .stage-slot { flex: 0 0 min(272px, 72vw); width: min(272px, 72vw); }
+      .form-footer { grid-template-columns: 1fr; }
+      .form-footer .btn-primary { justify-self: end; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
@@ -1418,7 +1536,7 @@
     }
   </style>
 </head>
-<body>
+<body oncontextmenu="return false">
   <!-- SDF Optical Liquid-Glass Chromatic Refraction Filters (liquidGL & liquid-glass-webgpu style) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
@@ -1481,10 +1599,15 @@
 
   <div class="atmosphere" aria-hidden="true"></div>
 
-  <!-- Always-Visible Floating Light/Dark Theme Toggle (Desktop & Mobile) -->
+  <!-- Always-Visible Floating Light/Dark Theme Toggle & Dynamic Go-To-Top Button -->
   <div class="theme-fab-wrap">
     <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle light or dark theme" title="Switch Light / Dark theme">
       <span class="material-symbols-outlined" id="themeIcon">mode_night</span>
+    </button>
+  </div>
+  <div class="go-top-wrap">
+    <button type="button" class="go-top-btn" id="goTopBtn" aria-label="Scroll back to top" title="Go to top">
+      <span class="material-symbols-outlined">arrow_upward</span>
     </button>
   </div>
 
@@ -1913,6 +2036,41 @@
       </div>
 
       <div class="glass-card contact-shell">
+        <svg class="contact-aurora" viewBox="0 0 1200 620" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="ca1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.22" />
+              <stop offset="50%" stop-color="#fb923c" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#a855f7" stop-opacity="0.20" />
+            </linearGradient>
+            <linearGradient id="ca2" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.20" />
+              <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#f472b6" stop-opacity="0.18" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#ca1)" d="M-80 420 C 180 180, 440 520, 740 260 C 960 70, 1140 240, 1280 80 L 1280 620 L -80 620 Z">
+            <animate attributeName="d" dur="14s" repeatCount="indefinite"
+              calcMode="spline" keyTimes="0;0.333;0.667;1"
+              keySplines="0.25 0.1 0.25 1;0.25 0.1 0.25 1;0.25 0.1 0.25 1"
+              values="M-80 420 C 180 180, 440 520, 740 260 C 960 70, 1140 240, 1280 80 L 1280 620 L -80 620 Z;
+                      M-80 340 C 220 510, 500 120, 790 320 C 1000 450, 1140 160, 1280 230 L 1280 620 L -80 620 Z;
+                      M-80 470 C 200 250, 480 410, 760 150 C 960 10, 1120 310, 1280 140 L 1280 620 L -80 620 Z;
+                      M-80 420 C 180 180, 440 520, 740 260 C 960 70, 1140 240, 1280 80 L 1280 620 L -80 620 Z" />
+          </path>
+          <path fill="url(#ca2)" d="M-80 0 L 1280 0 L 1280 250 C 1020 390, 760 90, 460 320 C 240 480, 60 220, -80 330 Z">
+            <animate attributeName="d" dur="17s" begin="-5s" repeatCount="indefinite"
+              calcMode="spline" keyTimes="0;0.333;0.667;1"
+              keySplines="0.25 0.1 0.25 1;0.25 0.1 0.25 1;0.25 0.1 0.25 1"
+              values="M-80 0 L 1280 0 L 1280 250 C 1020 390, 760 90, 460 320 C 240 480, 60 220, -80 330 Z;
+                      M-80 0 L 1280 0 L 1280 190 C 980 80, 700 410, 420 190 C 210 30, 50 380, -80 250 Z;
+                      M-80 0 L 1280 0 L 1280 310 C 1040 160, 740 280, 480 380 C 250 470, 80 140, -80 210 Z;
+                      M-80 0 L 1280 0 L 1280 250 C 1020 390, 760 90, 460 320 C 240 480, 60 220, -80 330 Z" />
+          </path>
+          <ellipse cx="940" cy="180" rx="220" ry="120" fill="none" stroke="url(#ca1)" stroke-width="1.5" opacity="0.7">
+            <animateTransform attributeName="transform" type="rotate" from="0 940 180" to="360 940 180" dur="34s" repeatCount="indefinite" />
+          </ellipse>
+        </svg>
         <div class="contact-left">
           <div>
             <div class="contact-person">
@@ -2001,23 +2159,64 @@
 
   <script>
     // =========================================================================
-    // 1. ALWAYS-VISIBLE MATERIAL SYMBOLS LIGHT / DARK THEME TOGGLE
-    //    + ACTIVE vs. BACKGROUND TAB METADATA SYNC
+    // 1. RIGHT-CLICK & INSPECT PROTECTION + DYNAMIC FAVICON & TAB METADATA
+    //    (Active vs. Background visibilityState switch + Always-Visible Theme & Go-To-Top)
     // =========================================================================
+    document.addEventListener("contextmenu", e => e.preventDefault());
+    document.addEventListener("dragstart", e => {
+      if (e.target && e.target.tagName === "IMG") e.preventDefault();
+    });
+    document.addEventListener("keydown", e => {
+      const k = (e.key || "").toUpperCase();
+      if (
+        e.key === "F12" ||
+        ((e.ctrlKey || e.metaKey) && e.shiftKey && (k === "I" || k === "C" || k === "J")) ||
+        ((e.ctrlKey || e.metaKey) && (k === "U" || k === "S"))
+      ) {
+        e.preventDefault();
+        return false;
+      }
+    });
+
     const rootEl = document.documentElement;
     const themeToggle = document.getElementById("themeToggle");
     const themeIcon = document.getElementById("themeIcon");
+    const goTopBtn = document.getElementById("goTopBtn");
+    const faviconEl = document.getElementById("favicon");
     const metaDescEl = document.querySelector('meta[name="description"]');
 
-    const TITLE_ACTIVE = "Sutirtha Guha Majumder — Software Design Engineer · Android & Java";
+    function buildBadgeFavicon(c1, c2, sym) {
+      const cv = document.createElement("canvas");
+      cv.width = 64;
+      cv.height = 64;
+      const g = cv.getContext("2d");
+      const grad = g.createLinearGradient(0, 0, 64, 64);
+      grad.addColorStop(0, c1);
+      grad.addColorStop(1, c2);
+      g.fillStyle = grad;
+      g.beginPath();
+      g.arc(32, 32, 30, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = "#ffffff";
+      g.font = "bold 32px Manrope, Inter, sans-serif";
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.fillText(sym, 32, 34);
+      return cv.toDataURL("image/png");
+    }
+
+    const FAVICON_ACTIVE = buildBadgeFavicon("#4f46e5", "#7c3aed", "S");
+    const FAVICON_AWAY = buildBadgeFavicon("#e11d48", "#f59e0b", "↩");
+    const TITLE_ACTIVE = "Portfolio | Sutirtha Guha Majumder — Software Design Engineer";
     const DESC_ACTIVE = "Portfolio of Sutirtha Guha Majumder — Software Design Engineer with 4+ years building offline-first native Android apps, Spring Boot REST APIs, and local-first software.";
-    const TITLE_AWAY = "Continue Exploring · Sutirtha Guha Majumder — Android & Spring Boot";
-    const DESC_AWAY = "This tab holds verified offline-first Android apps, Spring Boot architecture, and interactive builds by Sutirtha Guha Majumder — return anytime to continue.";
+    const TITLE_AWAY = "Come Back To Portfolio · Sutirtha Guha Majumder";
+    const DESC_AWAY = "Your engineering portfolio tab is waiting — come back anytime to explore Sutirtha's Android systems, Spring Boot APIs, and interactive craft.";
 
     function syncTabMetadata() {
-      const hidden = document.hidden;
-      document.title = hidden ? TITLE_AWAY : TITLE_ACTIVE;
-      if (metaDescEl) metaDescEl.setAttribute("content", hidden ? DESC_AWAY : DESC_ACTIVE);
+      const visible = document.visibilityState === "visible";
+      document.title = visible ? TITLE_ACTIVE : TITLE_AWAY;
+      if (faviconEl) faviconEl.href = visible ? FAVICON_ACTIVE : FAVICON_AWAY;
+      if (metaDescEl) metaDescEl.setAttribute("content", visible ? DESC_ACTIVE : DESC_AWAY);
     }
     document.addEventListener("visibilitychange", syncTabMetadata);
     window.addEventListener("focus", syncTabMetadata);
@@ -2028,12 +2227,24 @@
       rootEl.setAttribute("data-theme", theme);
       if (themeIcon) themeIcon.textContent = theme === "dark" ? "light_mode" : "mode_night";
       try { localStorage.setItem("sgm-theme", theme); } catch {}
+      requestAnimationFrame(() => typeof syncDynamicNavContrast === "function" && syncDynamicNavContrast());
     }
     const savedTheme = (() => { try { return localStorage.getItem("sgm-theme"); } catch { return null; } })();
     applyTheme(savedTheme || "light");
     themeToggle?.addEventListener("click", () => {
       applyTheme(rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
     });
+
+    function syncGoTopVisibility() {
+      if (!goTopBtn) return;
+      const threshold = Math.max(380, window.innerHeight * 0.55);
+      goTopBtn.classList.toggle("visible", window.scrollY > threshold);
+    }
+    goTopBtn?.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    window.addEventListener("scroll", syncGoTopVisibility, { passive: true });
+    syncGoTopVisibility();
 
     // =========================================================================
     // 2. MULTILINGUAL HELLO PRELOADER (No Skip Button · Crisp Upright Text)
@@ -2502,8 +2713,8 @@
     // =========================================================================
     const PROJECTS = [
       {
-        id: "neo-tvos", title: "Neo tvOS", vis: "Public · MIT",
-        img: "assets/projects/neo-tvos-banner.jpg", modalImg: "assets/projects/neo-tvos-banner.jpg",
+        id: "neo-tvos", title: "Neo tvOS", vis: "Public · MIT", surface: "dark",
+        img: "assets/projects/neo-tvos-banner.jpg", modalImg: "assets/projects/neo-tvos-banner.jpg", modalGif: "assets/projects/neo-tvos-anim.gif",
         shots: ["assets/shots/neo-tvos-live.png", "assets/shots/neo-tvos-settings.png"],
         desc: "Apple TV-inspired, zero-telemetry launcher for Android TV & Google TV written in native Java 17 (API 37). Features frosted-glass dock, sub-30ms D-pad latency, 304 unit tests, DeviceAdmin lock, and <5 MB R8 APK.",
         highlights: ["Zero Kotlin overhead (~15 MB runtime RAM, <5 MB R8 APK)", "304 automated unit tests & live weather / lunar clock", "1-click HDMI/AV input switcher & CleanYourTV ready"],
@@ -2511,8 +2722,8 @@
         link: "https://github.com/imSutirtha/neo-tv-os-launcher", linkText: "View GitHub Repo ↗"
       },
       {
-        id: "dimibox", title: "DimiBox", vis: "Private Lab",
-        img: "assets/projects/dimibox-banner.jpg", modalImg: "assets/projects/dimibox-banner.jpg",
+        id: "dimibox", title: "DimiBox", vis: "Private Lab", surface: "light",
+        img: "assets/projects/dimibox-banner.jpg", modalImg: "assets/projects/dimibox-banner.jpg", modalGif: "assets/projects/dimibox-anim.gif",
         shots: ["assets/shots/dimibox-light.png"],
         desc: "Offline-first Flutter pocket suite housing 46 practical utilities (calculators, converters, QR tools, ML Kit OCR document scan, Syncfusion PDF workshop, compass/level, SHA-256 hash) backed by 56 passing tests.",
         highlights: ["46 offline gadgets + 4 starter kits + custom multi-step Flows", "Deferred camera permissions & zero cloud uploads", "Verified across Android 14 Samsung & Android 17 Pixel"],
@@ -2520,8 +2731,8 @@
         link: null
       },
       {
-        id: "fps2027", title: "FPS 2027 R1", vis: "Private Production",
-        img: "assets/projects/fps-2027-r1-banner.jpg", modalImg: "assets/projects/fps-2027-r1-banner.jpg",
+        id: "fps2027", title: "FPS 2027 R1", vis: "Private Production", surface: "light",
+        img: "assets/projects/fps-2027-r1-banner.jpg", modalImg: "assets/projects/fps-2027-r1-banner.jpg", modalGif: "assets/projects/fps-2027-r1-anim.gif",
         shots: ["assets/shots/fps-home.png", "assets/shots/fps-survey.png"],
         desc: "Latest Food Price Survey Android build in Java 17 (SDK 37). Authenticates observers via Bearer tokens, seeds bundled datasets transactionally into SQLite, flags >30% price shifts, and exports ZIP backups.",
         highlights: ["Round 1 & Round 2 guided blocks with draft persistence", "Sequential & batch upload reconciliation against server API", "Diagnostic logs + FileProvider timestamped ZIP export"],
@@ -2529,56 +2740,56 @@
         link: "https://play.google.com/store/apps/details?id=com.trackbee.foodpricesurvey", linkText: "Food Price Survey on Play Store ↗"
       },
       {
-        id: "noctune", title: "Noctune", vis: "Private · Apache 2.0",
-        img: "assets/projects/noctune-banner.jpg", modalImg: "assets/projects/noctune-banner.jpg",
+        id: "noctune", title: "Noctune", vis: "Private · Apache 2.0", surface: "dark",
+        img: "assets/projects/noctune-banner.jpg", modalImg: "assets/projects/noctune-banner.jpg", modalGif: "assets/projects/noctune-anim.gif",
         desc: "Glassmorphic offline Android music player built on a Service → Repository → LiveData architecture with ExoPlayer, background-safe ForegroundService, and OEM-resilient MediaStyle notifications.",
         highlights: ["UI decoupled cleanly from ExoPlayer via PlayerRepository", "Hardware button & lockscreen controls via MediaSession", "Scoped Android 13+ READ_MEDIA_AUDIO & POST_NOTIFICATIONS"],
         stack: ["Java", "ExoPlayer", "ForegroundService", "MediaSession", "LiveData"],
         link: null
       },
       {
-        id: "gallery", title: "Gallery", vis: "Private Lab",
-        img: "assets/projects/gallery-banner.jpg", modalImg: "assets/projects/gallery-banner.jpg",
+        id: "gallery", title: "Gallery", vis: "Private Lab", surface: "dark",
+        img: "assets/projects/gallery-banner.jpg", modalImg: "assets/projects/gallery-banner.jpg", modalGif: "assets/projects/gallery-anim.gif",
         desc: "Air-gapped AMOLED Android media suite with zero INTERNET permission in its manifest. Combines 60 FPS ViewPager2 + ZoomableImageView matrix gestures, a 30-day byte-preserving vault, and a non-destructive editor.",
         highlights: ["Zero network permissions — strictly air-gapped on-device privacy", "Double-tap 3x zoom, 1x–5x pinch, boundary-clamped pan handoff", "Scoped MediaStore compliance (Android 14–16) & Aleo serif UI"],
         stack: ["Java 11", "SDK 37", "ViewPager2", "Scoped MediaStore", "Zero INTERNET"],
         link: null
       },
       {
-        id: "nexora", title: "Nexora", vis: "Private Lab",
-        img: "assets/projects/nexora-banner.jpg", modalImg: "assets/projects/nexora-banner.jpg",
+        id: "nexora", title: "Nexora", vis: "Private Lab", surface: "dark",
+        img: "assets/projects/nexora-banner.jpg", modalImg: "assets/projects/nexora-banner.jpg", modalGif: "assets/projects/nexora-anim.gif",
         desc: "Local-first glassmorphic command bridge pairing Windows Studio (.NET 10 / WinUI 3 / Kestrel / OBS WebSocket) with an Android Desk Board over USB adb reverse or cert-pinned TLS.",
         highlights: ["Real-time CPU/GPU telemetry, media deck & OBS broadcast controls", "Cert-pinned TLS + AES-GCM security or direct USB adb link", "Zero cloud accounts or external relay servers"],
         stack: [".NET 10 / WinUI 3", "Java Android", "Cert-Pinned TLS", "OBS WebSocket", "adb"],
         link: null
       },
       {
-        id: "springboot", title: "SpringBoot RESTful APIs", vis: "Public · MIT",
-        img: "assets/projects/springboot-rest-api-banner.jpg", modalImg: "assets/projects/springboot-rest-api-banner.jpg",
+        id: "springboot", title: "SpringBoot RESTful APIs", vis: "Public · MIT", surface: "dark",
+        img: "assets/projects/springboot-rest-api-banner.jpg", modalImg: "assets/projects/springboot-rest-api-banner.jpg", modalGif: "assets/projects/springboot-rest-api-anim.gif",
         desc: "Layered REST API reference crafted with Java 23, Spring Boot 4.0.2, and PostgreSQL 18. Enforces Controller → Service → Repository boundaries, DTO contracts, Bean Validation, and @RestControllerAdvice.",
         highlights: ["Strict PUT (full replace) vs PATCH (partial update) semantics", "Zero try/catch in controllers via global exception contracts", "PostgreSQL 18 + Hibernate JPA persistence built with Maven"],
         stack: ["Java 23", "Spring Boot 4", "PostgreSQL 18", "Hibernate", "Maven"],
         link: "https://github.com/imSutirtha/SpringBoot-Learning---RESTfulAPIs", linkText: "View GitHub Repo ↗"
       },
       {
-        id: "permission", title: "PermissionChecker", vis: "Public · JitPack 1.0.0",
-        img: "assets/projects/permission-checker-banner.jpg", modalImg: "assets/projects/permission-checker-banner.jpg",
+        id: "permission", title: "PermissionChecker", vis: "Public · JitPack 1.0.0", surface: "light",
+        img: "assets/projects/permission-checker-banner.jpg", modalImg: "assets/projects/permission-checker-banner.jpg", modalGif: "assets/projects/permission-checker-anim.gif",
         desc: "Lightweight Java Android library published on JitPack eliminating runtime permission boilerplate with built-in rationale dialogs, 'Don't ask again' detection, Settings redirection, and four clean callbacks.",
         highlights: ["onGranted, onDenied, onBlocked, and onJustBlocked callbacks", "Pure Java implementation supporting API 28+", "Installable via com.github.imSutirtha:PermissionChecker:1.0.0"],
         stack: ["Java", "Android SDK 28+", "JitPack 1.0.0", "MIT License"],
         link: "https://jitpack.io/#imSutirtha/PermissionChecker", linkText: "View on JitPack ↗"
       },
       {
-        id: "formsaathi", title: "Form Saathi", vis: "Collaborated · Private",
-        img: "assets/projects/form-saathi-banner.jpg", modalImg: "assets/projects/form-saathi-banner.jpg",
+        id: "formsaathi", title: "Form Saathi", vis: "Collaborated · Private", surface: "light",
+        img: "assets/projects/form-saathi-banner.jpg", modalImg: "assets/projects/form-saathi-banner.jpg", modalGif: "assets/projects/form-saathi-anim.gif",
         desc: "Approachable offline-first Android document utility (Passport Photo, Photo Compression, Image-to-PDF, PDF Compression) tailored for first-time smartphone users with Material 3 pastel UI, Room history, and EN/HI/BN localization.",
         highlights: ["Generous touch targets, 2x2 home grid, zero technical jargon", "UCrop precision passport sizing + PDFBox Android compression", "Room DB file history with swipeable tabs & EN/HI/BN fonts"],
         stack: ["Java 11", "Material 3", "Room DB", "UCrop", "PDFBox", "EN / HI / BN"],
         link: null
       },
       {
-        id: "ryzenofmac", title: "RyzenOfMac HacktoStack", vis: "Public · MIT",
-        img: "assets/projects/ryzenofmac-banner.jpg", modalImg: "assets/projects/ryzenofmac-banner.jpg",
+        id: "ryzenofmac", title: "RyzenOfMac HacktoStack", vis: "Public · MIT", surface: "dark",
+        img: "assets/projects/ryzenofmac-banner.jpg", modalImg: "assets/projects/ryzenofmac-banner.jpg", modalGif: "assets/projects/ryzenofmac-anim.gif",
         desc: "Systems automation guide and developer toolchain for running GPU-accelerated macOS on AMD Ryzen Windows 11 hosts via Reims-Go (Metal 3 → Vulkan over QEMU + WHPX) and MacPorts/OpenCore.",
         highlights: ["4-layer architecture bridging Windows 11 Pro host to macOS guest", "Automated Shell & PowerShell setup with audit scripts", "Mobile & backend toolchain setup (Java 23, Flutter, Node)"],
         stack: ["Shell", "PowerShell", "Reims-Go", "MacPorts", "QEMU / WHPX"],
@@ -2589,9 +2800,9 @@
     function buildProjectCardHTML(p, idx) {
       return `
         <div class="stage-slot" data-slot="${idx}" data-id="${p.id}">
-          <div class="project-tilt-card" data-id="${p.id}" tabindex="0" role="button" aria-label="Open ${p.title} case study">
-            <div class="card-layout">
-              <img class="studio-banner-img" src="${p.img}" alt="${p.title}" loading="lazy" />
+          <div class="project-tilt-card" data-id="${p.id}" data-surface="${p.surface}" tabindex="0" role="button" aria-label="Open ${p.title} case study">
+            <div class="card-layout" data-surface="${p.surface}">
+              <img class="studio-banner-img" data-surface="${p.surface}" src="${p.img}" alt="${p.title}" loading="lazy" />
               <span class="studio-hover-pill">Case Study ↗</span>
             </div>
             <div class="tilt-glare"><div class="tilt-glare-inner"></div></div>
@@ -2679,15 +2890,15 @@
         const r = card.getBoundingClientRect();
         const px = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
         const py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
-        const rotX = ((0.5 - py) * 24).toFixed(2);
-        const rotY = ((px - 0.5) * 24).toFixed(2);
-        card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(0.96, 0.96, 0.96)`;
+        const rotX = ((0.5 - py) * 14).toFixed(2);
+        const rotY = ((px - 0.5) * 14).toFixed(2);
+        card.style.transform = `perspective(1100px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
         const angle = Math.atan2(e.clientX - (r.left + r.width / 2), -(e.clientY - (r.top + r.height / 2))) * (180 / Math.PI);
         glare.style.transform = `rotate(${angle}deg) translate(-50%, -50%)`;
         glare.style.opacity = "0.14";
       });
       card.addEventListener("pointerleave", () => {
-        card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
+        card.style.transform = "perspective(1100px) rotateX(0deg) rotateY(0deg)";
         glare.style.opacity = "0";
       });
       card.addEventListener("click", () => openModal(card.dataset.id));
@@ -2700,15 +2911,19 @@
     startStageAutoplay();
 
     // =========================================================================
-    // 7. CASE STUDY MODAL
+    // 7. CASE STUDY MODAL (Animated GIF while opened · Backdrop keeps page scrollable)
     // =========================================================================
     const modalBg = document.getElementById("modalBg");
+    const modalBox = modalBg.querySelector(".modal-box");
+    const mImg = document.getElementById("mImg");
+    let modalDownPt = null;
+
     function openModal(id) {
       const p = PROJECTS.find(x => x.id === id);
       if (!p) return;
       document.getElementById("mVis").textContent = p.vis;
-      const mImg = document.getElementById("mImg");
-      mImg.src = p.modalImg;
+      mImg.onerror = () => { mImg.onerror = null; mImg.src = p.modalImg; };
+      mImg.src = p.modalGif || p.modalImg;
       mImg.alt = p.title;
       document.getElementById("mTitle").textContent = p.title;
       document.getElementById("mDesc").textContent = p.desc;
@@ -2727,9 +2942,23 @@
         : `<span class="tag-float" style="background:var(--tag-lav-bg);color:var(--tag-lav-ink);">Private Repository · Architecture Summary</span>`;
       modalBg.classList.add("open");
     }
-    document.getElementById("mClose").addEventListener("click", () => modalBg.classList.remove("open"));
-    modalBg.addEventListener("click", e => { if (e.target === modalBg) modalBg.classList.remove("open"); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") modalBg.classList.remove("open"); });
+
+    function closeModal() {
+      modalBg.classList.remove("open");
+      mImg.onerror = null;
+      mImg.src = "";
+    }
+    document.getElementById("mClose").addEventListener("click", closeModal);
+    document.addEventListener("pointerdown", e => {
+      modalDownPt = { x: e.clientX, y: e.clientY };
+    });
+    document.addEventListener("click", e => {
+      if (!modalBg.classList.contains("open")) return;
+      if (modalBox.contains(e.target) || e.target.closest(".project-tilt-card")) return;
+      if (modalDownPt && Math.hypot(e.clientX - modalDownPt.x, e.clientY - modalDownPt.y) > 8) return;
+      closeModal();
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
     // =========================================================================
     // 8. BUTTER-SMOOTH SPRING SCROLL-SPY (Desktop Top Bar + Onboarding Dots + Edge-Bounded Mobile Dock)
@@ -2955,12 +3184,143 @@
         setActiveSectionNav(currentId, !navSpring.init);
       }
     }
-    window.addEventListener("scroll", syncScrollSpy, { passive: true });
+    // Dynamic Luminance-Aware Nav Bar Text & Glass Adaptation
+    const mobileBrandPill = document.querySelector(".mobile-brand-pill");
+    const navBrandEl = topNav?.querySelector(".nav-brand");
+    let contrastRaf = null;
+
+    function parseRgba(str) {
+      const m = /rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)/i.exec(str || "");
+      if (!m) return null;
+      return { r: Number(m[1]), g: Number(m[2]), b: Number(m[3]), a: m[4] === undefined ? 1 : Number(m[4]) };
+    }
+
+    function relLuma(rgb) {
+      return (0.2126 * rgb.r + 0.7152 * rgb.g + 0.0722 * rgb.b) / 255;
+    }
+
+    function getSurfaceLumaAt(x, y) {
+      const baseThemeDark = rootEl.getAttribute("data-theme") === "dark";
+      const base = baseThemeDark ? { r: 7, g: 10, b: 18 } : { r: 250, g: 249, b: 247 };
+      const stack = document.elementsFromPoint(
+        Math.max(1, Math.min(window.innerWidth - 2, x)),
+        Math.max(1, Math.min(window.innerHeight - 2, y))
+      );
+
+      let accR = base.r, accG = base.g, accB = base.b;
+      const layers = [];
+      for (const el of stack) {
+        if (
+          el.closest(".top-nav-wrap") ||
+          el.closest(".mobile-top-utility") ||
+          el.closest(".ios-camera-dock-wrap") ||
+          el.closest(".theme-fab-wrap") ||
+          el.closest(".go-top-wrap") ||
+          el.closest("#preloader") ||
+          el.closest("#modalBg") ||
+          el.classList.contains("tilt-glare") ||
+          el.classList.contains("tilt-glare-inner") ||
+          el.classList.contains("atmosphere")
+        ) continue;
+
+        const surf = el.dataset && el.dataset.surface;
+        if (surf === "dark") return 0.07;
+        if (surf === "light") return 0.90;
+
+        const cs = getComputedStyle(el);
+        const c = parseRgba(cs.backgroundColor);
+        if (c && c.a > 0.02) layers.push(c);
+        if (el === document.body || el === document.documentElement) break;
+      }
+
+      // Composite opaque bottom-up onto canvas background
+      for (let i = layers.length - 1; i >= 0; i--) {
+        const c = layers[i];
+        accR = c.r * c.a + accR * (1 - c.a);
+        accG = c.g * c.a + accG * (1 - c.a);
+        accB = c.b * c.a + accB * (1 - c.a);
+      }
+      return relLuma({ r: accR, g: accG, b: accB });
+    }
+
+    function syncDynamicNavContrast() {
+      contrastRaf = null;
+      const isDarkTheme = rootEl.getAttribute("data-theme") === "dark";
+
+      // 1. Desktop Top Bar + Individual Links
+      if (topNav && topNav.offsetParent !== null) {
+        const items = navBrandEl ? [navBrandEl, ...navLinks] : [...navLinks];
+        let sumLuma = 0, count = 0;
+        items.forEach(item => {
+          const r = item.getBoundingClientRect();
+          if (r.width <= 0 || r.height <= 0) return;
+          const l = getSurfaceLumaAt(r.left + r.width * 0.5, r.top + r.height * 0.5);
+          item.setAttribute("data-item-tone", l < 0.48 ? "dark" : "light");
+          sumLuma += l;
+          count++;
+        });
+        const avg = count ? sumLuma / count : (isDarkTheme ? 0.1 : 0.9);
+        topNav.setAttribute("data-tone", avg < 0.48 ? "dark" : "light");
+      }
+
+      // 2. Mobile Bottom Camera Dock + Mobile Brand Pill
+      if (mobileCamDock && mobileCamDock.offsetParent !== null) {
+        const dockRect = mobileCamDock.getBoundingClientRect();
+        let sum = 0, cnt = 0;
+        camModes.forEach(m => {
+          const r = m.getBoundingClientRect();
+          const cx = r.left + r.width * 0.5;
+          if (r.width <= 0 || cx < dockRect.left - 8 || cx > dockRect.right + 8) {
+            m.removeAttribute("data-item-tone");
+            return;
+          }
+          const l = getSurfaceLumaAt(cx, dockRect.top + dockRect.height * 0.5);
+          m.setAttribute("data-item-tone", l < 0.48 ? "dark" : "light");
+          sum += l;
+          cnt++;
+        });
+        const dockLuma = cnt
+          ? sum / cnt
+          : getSurfaceLumaAt(dockRect.left + dockRect.width * 0.5, dockRect.top + dockRect.height * 0.5);
+        mobileCamDock.setAttribute("data-tone", dockLuma < 0.48 ? "dark" : "light");
+      }
+
+      if (mobileBrandPill && mobileBrandPill.offsetParent !== null) {
+        const r = mobileBrandPill.getBoundingClientRect();
+        const l = getSurfaceLumaAt(r.left + r.width * 0.5, r.top + r.height * 0.5);
+        const tone = l < 0.48 ? "dark" : "light";
+        mobileBrandPill.setAttribute("data-tone", tone);
+        mobileBrandPill.setAttribute("data-item-tone", tone);
+      }
+
+      // 3. Floating Circular Theme & Go-To-Top Buttons
+      [themeToggle, goTopBtn].forEach(btn => {
+        if (!btn) return;
+        const r = btn.getBoundingClientRect();
+        if (r.width <= 0) return;
+        const l = getSurfaceLumaAt(r.left + r.width * 0.5, r.top + r.height * 0.5);
+        btn.setAttribute("data-tone", l < 0.48 ? "dark" : "light");
+      });
+    }
+
+    function scheduleContrastSync() {
+      if (!contrastRaf) contrastRaf = requestAnimationFrame(syncDynamicNavContrast);
+    }
+
+    window.addEventListener("scroll", () => {
+      syncScrollSpy();
+      scheduleContrastSync();
+    }, { passive: true });
     window.addEventListener("resize", () => {
       const id = lastSyncedId || "hero";
       setActiveSectionNav(id, true);
+      scheduleContrastSync();
     });
-    requestAnimationFrame(() => syncScrollSpy());
+    camScroller?.addEventListener("scroll", scheduleContrastSync, { passive: true });
+    requestAnimationFrame(() => {
+      syncScrollSpy();
+      scheduleContrastSync();
+    });
 
     // Classic Software Engineering Quotes ONLY (zero self-attributed quotes)
     const QUOTES = [
@@ -3022,9 +3382,18 @@
 
     contactFields.forEach(item => {
       item.input.addEventListener("input", () => {
-        if (!item.group.classList.contains("is-invalid")) return;
-        const msg = item.validate(item.input.value);
-        if (!msg) setFieldValidation(item, "");
+        if (item.group.classList.contains("is-invalid")) {
+          setFieldValidation(item, "");
+        }
+        const remaining = contactFields.filter(f => f.group.classList.contains("is-invalid")).length;
+        if (remaining === 0 && cfStatus.classList.contains("is-err")) {
+          cfStatus.textContent = "";
+          cfStatus.className = "form-status-pill";
+        } else if (remaining > 0 && cfStatus.classList.contains("is-err")) {
+          cfStatus.textContent = remaining === 1
+            ? "Please complete the highlighted field."
+            : `Please complete ${remaining} highlighted fields.`;
+        }
       });
     });
 
