@@ -42,7 +42,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_upward,light_mode,mode_night" />
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_upward,keyboard_arrow_down,keyboard_arrow_up,light_mode,mode_night" />
 
   <!-- Modular Portfolio Stylesheets -->
   <link rel="stylesheet" href="src/styles/tokens.css" />
@@ -243,7 +243,7 @@
           <div>
             <div class="status-pill">
               <span class="live-dot"></span>
-              <span>AVAILABLE TO JOIN IMMEDIATELY · KOLKATA</span>
+              <span>LIVE · KOLKATA</span>
             </div>
 
             <h1 class="hero-title">Sutirtha Guha Majumder</h1>
@@ -262,15 +262,21 @@
             <div class="availability-strip">
               <span class="avail-chip">Open to Remote · Hybrid · Onsite Opportunities</span>
               <button type="button" class="tz-toggle-chip" id="tzToggleBtn" aria-expanded="false"
-                title="View live Kolkata IST &amp; international overlap clocks">
-                <span aria-hidden="true">🕒</span>
-                <span id="tzLiveIst">Kolkata · IST (UTC+5:30)</span>
-                <span class="tz-overlap-tag">US · EU · APAC ▾</span>
+                title="">
+                <!-- title="View live Kolkata IST &amp; international overlap clocks"> -->
+                <!-- <span aria-hidden="true">🕒</span> -->
+                <span id="tzLiveIst">Kolkata · IST (UTC+5:30) · </span>
+                <span class="tz-overlap-tag">US · EU · APAC</span>
+                <span class="tz-chev" aria-hidden="true">
+                  <span class="material-symbols-outlined tz-chev-ico" id="tzChevIcon">keyboard_arrow_down</span>
+                </span>
               </button>
             </div>
             <div class="tz-popover" id="tzPopover" hidden>
-              <p class="tz-copy" id="tzSummaryText"></p>
-              <div class="tz-clocks-grid" id="tzClocksGrid"></div>
+              <div class="tz-popover-inner" id="tzPopoverInner">
+                <p class="tz-copy" id="tzSummaryText"></p>
+                <div class="tz-clocks-grid" id="tzClocksGrid"></div>
+              </div>
             </div>
 
             <div class="hero-metrics">
@@ -616,11 +622,14 @@
                 <div class="beyond-kicker">PC Gaming · Content Creation</div>
                 <h3>DarkGoD_Plays</h3>
               </div>
-              <span class="prod-tag internal">VALORANT</span>
+              <span class="prod-tag internal" id="beyondGamingBadge">AAA · FPS · Co-op</span>
             </div>
             <p id="beyondGamingDesc">
-              Competitive PC gaming (VALORANT), framing tactical highlights, tuning hardware &amp; graphics pipelines, and sharing sessions across live creator channels.
+              Competitive tactical FPS, co-op squad sessions, and story-driven AAA titles — capturing highlights, tuning PC hardware &amp; graphics pipelines, and connecting with communities across live platforms.
             </p>
+          </div>
+          <div class="beyond-banner-frame">
+            <img id="beyondGamingBanner" src="assets/profile/yt-banner.jpg" alt="DarkGoD_Plays YouTube Channel Banner" loading="lazy" />
           </div>
           <div class="beyond-tags" id="beyondGamingLinks"></div>
         </article>

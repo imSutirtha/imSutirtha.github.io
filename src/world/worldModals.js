@@ -288,7 +288,7 @@ export class WorldModalController {
         <article class="gh-box">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
             <strong>${gaming.handle || "DarkGoD_Plays"}</strong>
-            <span class="tag-float" style="background:var(--tag-mint-bg);color:var(--tag-mint-ink);">VALORANT · Creator</span>
+            <span class="tag-float" style="background:var(--tag-mint-bg);color:var(--tag-mint-ink);">${gaming.badge || "AAA · FPS · Co-op"}</span>
           </div>
           <p style="margin:0;font-size:0.84rem;color:var(--ink-2);line-height:1.55;">${gaming.desc || ""}</p>
         </article>

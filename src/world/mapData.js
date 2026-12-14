@@ -149,8 +149,8 @@ export const NPC_TOPICS = [
   {
     topic: "DarkGoD_Plays Sessions",
     lines: [
-      "“Queueing a VALORANT session on DarkGoD_Plays tonight?”",
-      "“Aim warm-up first, clean comms, and zero greedy peeks on eco rounds.”"
+      "“Queueing a late-night co-op or tactical FPS session on DarkGoD_Plays?”",
+      "“Always — warm-up aim, clean comms, and great squad moments across every genre.”"
     ]
   },
   {

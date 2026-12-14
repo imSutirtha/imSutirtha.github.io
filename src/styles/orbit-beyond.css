@@ -204,7 +204,8 @@
   align-items: flex-start;
   gap: 12px;
 }
-.beyond-head .c-chip {
+.beyond-head .c-chip,
+.beyond-head .prod-tag {
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -229,6 +230,30 @@
   font-size: 0.92rem;
   line-height: 1.62;
   color: var(--ink-2);
+}
+
+.beyond-banner-frame {
+  position: relative;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--hero-chip-border);
+  background: #040812;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+}
+[data-theme="dark"] .beyond-banner-frame {
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.44);
+}
+.beyond-banner-frame img {
+  width: 100%;
+  aspect-ratio: 4.2 / 1;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.beyond-card.gaming:hover .beyond-banner-frame img {
+  transform: scale(1.025);
 }
 
 .eq-bars {

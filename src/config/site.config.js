@@ -65,8 +65,10 @@ export const SITE_CONFIG = {
   beyondCode: {
     gaming: {
       handle: "DarkGoD_Plays",
-      tagline: "PC Gaming · VALORANT · Tactical FPS & Creator Desk",
-      desc: "Competitive PC gaming (VALORANT), framing highlights, tuning desktop hardware & graphics pipelines, and connecting with gaming communities across live platforms.",
+      bannerSrc: "assets/profile/yt-banner.jpg",
+      badge: "AAA · FPS · Co-op",
+      tagline: "PC Gaming · Multiplayer & AAA · Creator Desk",
+      desc: "Competitive tactical FPS, co-op squad sessions, and story-driven AAA titles — capturing highlights, tuning PC hardware & graphics pipelines, and connecting with communities across live platforms.",
       links: [
         { label: "YouTube", url: "https://youtube.com/@DarkGoD_Plays" },
         { label: "Kick", url: "https://kick.com/darkgod-plays" },

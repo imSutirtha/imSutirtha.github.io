@@ -209,13 +209,44 @@
   color: var(--accent-1);
   font-weight: 700;
 }
+.tz-chev {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--tag-lav-bg);
+  color: var(--accent-1);
+  flex-shrink: 0;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.tz-chev-ico {
+  font-size: 17px;
+  line-height: 1;
+}
+.tz-toggle-chip:hover .tz-chev {
+  background: rgba(55, 48, 163, 0.14);
+}
+[data-theme="dark"] .tz-toggle-chip:hover .tz-chev {
+  background: rgba(165, 180, 252, 0.22);
+}
 .tz-popover {
-  margin: -6px 0 18px;
-  padding: 14px 16px;
+  margin: 0;
+  overflow: hidden;
   border-radius: 18px;
-  background: var(--glass-inner);
+  background: var(--hero-chip-bg);
+  backdrop-filter: blur(14px) saturate(195%);
+  -webkit-backdrop-filter: blur(14px) saturate(195%);
   border: 1px solid var(--hero-chip-border);
   box-shadow: var(--hero-chip-shadow);
+  transform-origin: top center;
+  will-change: height, opacity, transform;
+}
+.tz-popover[hidden] {
+  display: none;
+}
+.tz-popover-inner {
+  padding: 14px 16px;
 }
 .tz-copy {
   margin: 0 0 10px;
@@ -229,10 +260,13 @@
   gap: 8px;
 }
 .tz-clock-box {
-  padding: 8px 10px;
-  border-radius: 12px;
+  padding: 9px 11px;
+  border-radius: 13px;
   background: var(--hero-chip-bg);
-  border: 1px solid var(--hairline);
+  backdrop-filter: blur(12px) saturate(185%);
+  -webkit-backdrop-filter: blur(12px) saturate(185%);
+  border: 1px solid var(--hero-chip-border);
+  box-shadow: var(--hero-chip-shadow);
 }
 .tz-clock-box strong { display: block; font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-1); }
 .tz-clock-box span { font-size: 0.69rem; color: var(--ink-3); }

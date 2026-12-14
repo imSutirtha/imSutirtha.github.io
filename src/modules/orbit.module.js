@@ -188,8 +188,12 @@ export function initOrbitAndBeyond() {
   // Hydrate "Life Outside the Editor" Bento from single-source SITE_CONFIG.beyondCode
   const beyond = SITE_CONFIG.beyondCode;
   if (!beyond) return;
+  const gBadge = document.getElementById("beyondGamingBadge");
+  const gBanner = document.getElementById("beyondGamingBanner");
   const gLinks = document.getElementById("beyondGamingLinks");
   const gDesc = document.getElementById("beyondGamingDesc");
+  if (gBadge && beyond.gaming?.badge) gBadge.textContent = beyond.gaming.badge;
+  if (gBanner && beyond.gaming?.bannerSrc) gBanner.src = beyond.gaming.bannerSrc;
   if (gDesc && beyond.gaming) gDesc.textContent = beyond.gaming.desc;
   if (gLinks && beyond.gaming?.links) {
     gLinks.innerHTML = beyond.gaming.links
