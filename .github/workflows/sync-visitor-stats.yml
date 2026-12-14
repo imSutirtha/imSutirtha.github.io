@@ -19,17 +19,32 @@ jobs:
             echo "GOATCOUNTER_API_TOKEN secret is not set; skipping sync."
             exit 0
           fi
-          END_DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-          START_30D=$(date -u -d "30 days ago" +%Y-%m-%dT%H:%M:%SZ)
-          RES_ALL=$(curl -sf -H "Content-Type: application/json" \
-            -H "Authorization: Bearer ${GOATCOUNTER_API_TOKEN}" \
-            "https://${GOATCOUNTER_SITE_CODE}.goatcounter.com/api/v0/stats/total?start=2025-01-01T00:00:00Z&end=${END_DATE}")
-          RES_30D=$(curl -sf -H "Content-Type: application/json" \
-            -H "Authorization: Bearer ${GOATCOUNTER_API_TOKEN}" \
-            "https://${GOATCOUNTER_SITE_CODE}.goatcounter.com/api/v0/stats/total?start=${START_30D}&end=${END_DATE}")
-          ALL_TIME=$(echo "$RES_ALL" | jq -r '.total // 0')
-          LAST_30D=$(echo "$RES_30D" | jq -r '.total // 0')
-          echo "{\"allTimeVisitors\":${ALL_TIME},\"last30dVisitors\":${LAST_30D},\"updatedAt\":\"${END_DATE}\"}" > stats.json
+          END_HOUR=$(date -u +%Y-%m-%dT%H:00:00Z)
+          START_30D=$(date -u -d "30 days ago" +%Y-%m-%dT%H:00:00Z)
+          NOW_ISO=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+
+          fetch_total() {
+            local url="$1"
+            local tmp
+            tmp=$(mktemp)
+            local code
+            code=$(curl -sS -o "$tmp" -w "%{http_code}" \
+              -H "Content-Type: application/json" \
+              -H "Authorization: Bearer ${GOATCOUNTER_API_TOKEN}" \
+              "$url")
+            if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
+              echo "GoatCounter HTTP $code for $url" >&2
+              cat "$tmp" >&2
+              rm -f "$tmp"
+              return 1
+            fi
+            jq -r '.total // 0' < "$tmp"
+            rm -f "$tmp"
+          }
+
+          ALL_TIME=$(fetch_total "https://${GOATCOUNTER_SITE_CODE}.goatcounter.com/api/v0/stats/total?start=2025-01-01T00:00:00Z&end=${END_HOUR}")
+          LAST_30D=$(fetch_total "https://${GOATCOUNTER_SITE_CODE}.goatcounter.com/api/v0/stats/total?start=${START_30D}&end=${END_HOUR}")
+          echo "{\"allTimeVisitors\":${ALL_TIME},\"last30dVisitors\":${LAST_30D},\"updatedAt\":\"${NOW_ISO}\"}" > stats.json
           cat stats.json
 
       - name: Push Cached Stats to Public Gist

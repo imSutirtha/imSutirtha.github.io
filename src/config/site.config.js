@@ -91,9 +91,9 @@ export const SITE_CONFIG = {
 
   worldPortal: {
     label: "Explore my Little World",
-    hint: "Coming Soon · Buddz, Coco & Dodo",
+    hint: "Buddz · Coco · Dodo ↗",
     href: "world/",
-    placeholderMode: true
+    placeholderMode: false
   },
 
   // --------------------------------------------------------------------------
@@ -108,6 +108,8 @@ export const SITE_CONFIG = {
 
   email: "iamsgm10@gmail.com",
   phone: "+91 80162 84855",
+  githubUrl: "https://github.com/imSutirtha",
+  linkedinUrl: "https://linkedin.com/in/iamsutirtha",
   // Free Formspree endpoint (e.g. "https://formspree.io/f/xxxxxx").
   // Leave empty to use the pre-filled mailto: draft fallback.
   contactEndpoint: "https://formspree.io/f/mqpbqqwd",

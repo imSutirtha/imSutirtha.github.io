@@ -36,14 +36,14 @@ export const TECH_META = {
 let spritePromise = null;
 
 /**
- * Loads `assets/icons/tech-sprite.svg` once into a hidden container on <body>
- * so `<use href="#si-...">` renders cleanly with `currentColor` support.
+ * Loads `assets/icons/tech-sprite.svg` (or custom relative path such as from `/world/`)
+ * once into a hidden container on <body> so `<use href="#si-...">` renders cleanly.
  */
-export function ensureTechSpriteLoaded() {
+export function ensureTechSpriteLoaded(spriteUrl = "assets/icons/tech-sprite.svg") {
   if (document.getElementById("techIconSpriteRoot")) return Promise.resolve();
   if (spritePromise) return spritePromise;
 
-  spritePromise = fetch("assets/icons/tech-sprite.svg")
+  spritePromise = fetch(spriteUrl)
     .then(res => (res.ok ? res.text() : ""))
     .then(svg => {
       if (!svg || document.getElementById("techIconSpriteRoot")) return;

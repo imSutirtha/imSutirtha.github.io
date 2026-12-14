@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sutirtha’s Little World — Interactive Dusk Island</title>
+  <meta name="description" content="Explore Sutirtha’s Little World alongside Buddz, Coco & Dodo across 5 interactive districts." />
+  <link id="dynamicFavicon" rel="icon" href="../assets/profile/avatar.png" type="image/png" />
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem("sgm-theme") || "light";
+      document.documentElement.setAttribute("data-theme", saved);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&icon_names=arrow_back,favorite,light_mode,map,mode_night,pets,two_wheeler,volume_off,volume_up" />
+
+  <link rel="stylesheet" href="../src/styles/tokens.css" />
+  <link rel="stylesheet" href="../src/styles/sections.css" />
+  <link rel="stylesheet" href="../src/styles/world.css" />
+</head>
+
+<body oncontextmenu="return false">
+  <div class="world-shell">
+    <!-- 1. Floating Liquid-Glass Top HUD -->
+    <header class="world-topbar">
+      <div class="world-hud-group">
+        <button type="button" class="world-hud-pill" id="exitWorldBtn" aria-label="Return to Professional Portfolio">
+          <span class="material-symbols-outlined" style="font-size:18px;">arrow_back</span>
+          <span>Portfolio</span>
+        </button>
+        <span class="world-hud-pill mono" id="worldModePill">Mode · Walking</span>
+      </div>
+
+      <div class="world-hud-group">
+        <span class="world-hud-pill mono" id="stampCount">0 / 8 Discovered</span>
+        <button type="button" class="world-ico-btn" id="worldSoundBtn" title="Toggle Ambient Sound" aria-label="Toggle Sound">
+          <span class="material-symbols-outlined" id="worldSoundIco" style="font-size:18px;">volume_off</span>
+        </button>
+        <button type="button" class="world-ico-btn" id="worldThemeBtn" title="Toggle Light or Dark Atmosphere" aria-label="Toggle Theme">
+          <span class="material-symbols-outlined" id="worldThemeIco" style="font-size:18px;">mode_night</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. Dusk Island Interactive Canvas Viewport -->
+    <main class="world-stage-wrap">
+      <canvas id="worldCanvas" aria-label="Interactive dusk island map where Sutirtha, Buddz, Coco and Dodo explore"></canvas>
+
+      <button type="button" class="world-prompt" id="worldPrompt" aria-live="polite">
+        <span id="worldPromptLabel">Enter Landmark</span>
+        <kbd>Enter</kbd>
+      </button>
+
+      <section class="npc-dialog" id="npcDialog" aria-live="polite">
+        <div class="npc-dialog-head">
+          <span id="npcDialogTopic">Topic</span>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span id="npcDialogSpeaker" style="color:var(--ink-3);">Neighbor</span>
+            <button type="button" class="btn-soft" id="npcDialogClose" style="padding:3px 9px;font-size:0.7rem;">Dismiss</button>
+          </div>
+        </div>
+        <div class="npc-dialog-lines" id="npcDialogLines"></div>
+      </section>
+    </main>
+
+    <!-- 3. Bottom Fast-Travel Pills + Desktop Action Buttons + Mobile Touch D-Pad -->
+    <footer class="world-bottombar">
+      <nav class="world-warp-pills" aria-label="Fast travel between island districts">
+        <button type="button" class="world-warp-btn" data-landmark="guildhall">Guildhall</button>
+        <button type="button" class="world-warp-btn" data-landmark="arcade">Project Arcade</button>
+        <button type="button" class="world-warp-btn" data-landmark="observatory">Observatory</button>
+        <button type="button" class="world-warp-btn" data-landmark="chill">Chill Zone</button>
+        <button type="button" class="world-warp-btn" data-landmark="beacon">Beacon Pier</button>
+      </nav>
+
+      <div class="world-action-cluster desktop-only">
+        <button type="button" class="world-act-btn primary" data-act="ride">
+          <span class="material-symbols-outlined" style="font-size:16px;">two_wheeler</span>
+          <span>Ride Buddz [R]</span>
+        </button>
+        <button type="button" class="world-act-btn" data-act="pat">
+          <span class="material-symbols-outlined" style="font-size:16px;">pets</span>
+          <span>Pat Coco &amp; Dodo [P]</span>
+        </button>
+      </div>
+
+      <div class="touch-deck">
+        <div class="dpad-grid" aria-label="Movement controls">
+          <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Walk up">▲</button>
+          <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Walk left">◀</button>
+          <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Walk down">▼</button>
+          <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Walk right">▶</button>
+        </div>
+        <div class="mobile-act-grid">
+          <button type="button" class="world-act-btn primary" data-act="ride">
+            <span class="material-symbols-outlined" style="font-size:15px;">two_wheeler</span>
+            <span>Ride Buddz</span>
+          </button>
+          <button type="button" class="world-act-btn" data-act="pat">
+            <span class="material-symbols-outlined" style="font-size:15px;">favorite</span>
+            <span>Pat Companions</span>
+          </button>
+          <button type="button" class="world-act-btn" data-act="use" style="grid-column:span 2;">
+            <span class="material-symbols-outlined" style="font-size:15px;">map</span>
+            <span>Inspect / Enter Nearby</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Multi-Layer Clash-of-Clans Inspired Cloud Transition Curtain (Starts Closed -> Parts Cleanly) -->
+  <div class="world-cloud-curtain closed" id="worldCloudCurtain" aria-hidden="true">
+    <div class="wc-layer wc-left"></div>
+    <div class="wc-layer wc-right"></div>
+    <div class="wc-puff"></div>
+    <div class="wc-crest">✦ Welcoming you to Sutirtha’s Little World…</div>
+  </div>
+
+  <!-- Landmark Case Study & District Drawer -->
+  <div class="modal-bg" id="landmarkModalBg" role="dialog" aria-modal="true" aria-label="Landmark Details">
+    <div class="glass-card modal-box" id="landmarkModalBox"></div>
+  </div>
+
+  <script type="module" src="../src/world/worldMain.js"></script>
+</body>
+
+</html>

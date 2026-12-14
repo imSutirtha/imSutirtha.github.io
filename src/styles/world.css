@@ -1,0 +1,409 @@
+/* ==========================================================================
+   SUTIRTHA'S LITTLE WORLD — DUSK-PASTEL CANVAS SHELL, HUD & CLOUD VEIL
+   ========================================================================== */
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-canvas);
+}
+
+.world-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(65vw 55vh at 18% 12%, var(--atmo-1), transparent 65%),
+    radial-gradient(55vw 50vh at 84% 84%, var(--atmo-2), transparent 65%),
+    var(--bg-canvas);
+}
+
+/* 1. Top Liquid-Glass World HUD */
+.world-topbar {
+  position: relative;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 18px 8px;
+  flex-shrink: 0;
+}
+
+.world-hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--nav-glass);
+  backdrop-filter: blur(16px) saturate(195%);
+  -webkit-backdrop-filter: blur(16px) saturate(195%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-1);
+  white-space: nowrap;
+}
+.world-hud-pill.mono {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.world-hud-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.world-ico-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--nav-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  color: var(--ink-1);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.world-ico-btn:hover { transform: translateY(-2px); }
+
+/* 2. Viewport Stage Framing Canvas + Floating Prompts */
+.world-stage-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 4px 18px 8px;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1.5px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  background: #172330;
+}
+
+#worldCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* Proximity Action Pill */
+.world-prompt {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  z-index: 24;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+  color: #f8fafc;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.world-prompt.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+.world-prompt kbd {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.16);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+/* Editorial NPC Banter Card (Floating cleanly at bottom of stage) */
+.npc-dialog {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(620px, calc(100% - 32px));
+  z-index: 30;
+  padding: 16px 20px;
+  border-radius: 22px;
+  background: var(--modal-bg);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 24px 56px rgba(15, 23, 42, 0.28);
+  display: none;
+  gap: 10px;
+}
+.npc-dialog.open { display: grid; }
+.npc-dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-1);
+}
+.npc-dialog-lines {
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-1);
+}
+
+/* 3. Bottom Control & Fast-Travel Strip (Desktop) + Touch Deck (Mobile) */
+.world-bottombar {
+  position: relative;
+  z-index: 40;
+  padding: 4px 18px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.world-warp-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: var(--nav-glass);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+}
+.world-warp-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.world-warp-btn:hover,
+.world-warp-btn.visited {
+  background: var(--glass-inner);
+  color: var(--ink-1);
+}
+
+.world-action-cluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.world-act-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--glass-inner);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  color: var(--ink-1);
+  white-space: nowrap;
+  transition: transform 0.18s ease, background 0.2s ease;
+}
+.world-act-btn:hover { transform: translateY(-1px); }
+.world-act-btn.primary {
+  background: var(--btn-pri-bg);
+  color: var(--btn-pri-ink);
+}
+
+/* Mobile Touch Deck (Shown <= 900px) */
+.touch-deck {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .world-topbar { padding: 10px 12px 4px; }
+  .world-stage-wrap { margin: 4px 12px 6px; border-radius: 20px; }
+  .world-bottombar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 4px 12px 12px;
+    gap: 8px;
+  }
+  .world-warp-pills { justify-content: flex-start; }
+  .world-action-cluster.desktop-only { display: none; }
+  .touch-deck {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .dpad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 40px);
+    grid-template-rows: repeat(2, 38px);
+    gap: 4px;
+  }
+  .dpad-btn {
+    border-radius: 12px;
+    background: var(--glass-inner);
+    border: 1px solid var(--glass-border);
+    font-weight: 800;
+    color: var(--ink-1);
+    display: grid;
+    place-items: center;
+    user-select: none;
+    touch-action: none;
+  }
+  .dpad-btn:active { background: var(--btn-pri-bg); color: var(--btn-pri-ink); }
+  .dpad-up { grid-column: 2; grid-row: 1; }
+  .dpad-left { grid-column: 1; grid-row: 2; }
+  .dpad-down { grid-column: 2; grid-row: 2; }
+  .dpad-right { grid-column: 3; grid-row: 2; }
+
+  .mobile-act-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .mobile-act-grid .world-act-btn {
+    padding: 8px 10px;
+    font-size: 0.72rem;
+    justify-content: center;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .world-topbar { padding: 8px 10px 4px; gap: 6px; }
+  .world-hud-pill { padding: 6px 10px; font-size: 0.74rem; }
+  .world-stage-wrap { margin: 2px 10px 4px; }
+  .world-bottombar { padding: 4px 10px 10px; gap: 6px; }
+  .touch-deck { gap: 8px; }
+  .dpad-grid {
+    grid-template-columns: repeat(3, 34px);
+    grid-template-rows: repeat(2, 34px);
+    gap: 3px;
+  }
+  .mobile-act-grid .world-act-btn {
+    padding: 7px 6px;
+    font-size: 0.66rem;
+    gap: 4px;
+  }
+}
+
+/* 4. Multi-Layer Volumetric Cloud Transition Curtain (Clash-of-Clans Inspired) */
+.world-cloud-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  pointer-events: none;
+  overflow: hidden;
+}
+.world-cloud-curtain.closed { pointer-events: auto; }
+.wc-layer {
+  position: absolute;
+  top: -18%;
+  bottom: -18%;
+  width: 72vw;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.98), rgba(238, 242, 255, 0.94) 62%, transparent 100%);
+  filter: blur(18px);
+  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.44s ease;
+}
+[data-theme="dark"] .wc-layer {
+  background: radial-gradient(closest-side, rgba(30, 41, 59, 0.99), rgba(15, 23, 42, 0.95) 64%, transparent 100%);
+}
+.wc-left { left: -14vw; transform: translateX(-115%); opacity: 0; }
+.wc-right { right: -14vw; transform: translateX(115%); opacity: 0; }
+.wc-puff {
+  position: absolute;
+  left: 50%;
+  top: -12%;
+  width: 68vw;
+  height: 124%;
+  transform: translateX(-50%) scale(1.06);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(224, 231, 255, 0.86) 52%, transparent 74%);
+  filter: blur(22px);
+  opacity: 0;
+  transition: opacity 0.42s ease, transform 0.56s ease;
+}
+[data-theme="dark"] .wc-puff {
+  background: radial-gradient(circle, rgba(22, 30, 48, 0.96) 0%, rgba(12, 18, 32, 0.90) 52%, transparent 74%);
+}
+.world-cloud-curtain.closed .wc-left { transform: translateX(8vw); opacity: 1; }
+.world-cloud-curtain.closed .wc-right { transform: translateX(-8vw); opacity: 1; }
+.world-cloud-curtain.closed .wc-puff { opacity: 1; transform: translateX(-50%) scale(1); }
+
+.wc-crest {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.92);
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--modal-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--ink-1);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.world-cloud-curtain.closed .wc-crest { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+/* 5. Landmark Drawer Content Helpers */
+.drawer-arcade-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.arcade-mini-card {
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--glass-inner);
+  border: 1px solid var(--hairline);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.arcade-mini-card:hover { transform: translateY(-2px); border-color: var(--accent-1); }
+.arcade-mini-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+}
