@@ -78,4 +78,50 @@ export function initThemeAndTabs(onThemeUpdated) {
   });
   window.addEventListener("scroll", syncGoTopVisibility, { passive: true });
   syncGoTopVisibility();
+
+  // Interactive Kolkata IST & US/EU/APAC collaboration world-clock strip
+  const tzToggleBtn = document.getElementById("tzToggleBtn");
+  const tzPopover = document.getElementById("tzPopover");
+  const tzLiveIst = document.getElementById("tzLiveIst");
+  const tzSummaryText = document.getElementById("tzSummaryText");
+  const tzClocksGrid = document.getElementById("tzClocksGrid");
+  if (tzLiveIst && SITE_CONFIG.availability) {
+    if (tzSummaryText) tzSummaryText.textContent = SITE_CONFIG.availability.timezoneSummary;
+    const renderClocks = () => {
+      const now = new Date();
+      try {
+        const istTime = new Intl.DateTimeFormat("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true
+        }).format(now);
+        tzLiveIst.textContent = `Kolkata · ${istTime} IST (UTC+5:30)`;
+        if (tzClocksGrid) {
+          tzClocksGrid.innerHTML = SITE_CONFIG.availability.worldClocks
+            .map(c => {
+              const t = new Intl.DateTimeFormat("en-GB", {
+                timeZone: c.tz,
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: true
+              }).format(now);
+              return `<div class="tz-clock-box"><strong>${t}</strong><span>${c.label}</span></div>`;
+            })
+            .join("");
+        }
+      } catch {
+        // Fallback label already in markup
+      }
+    };
+    renderClocks();
+    setInterval(renderClocks, 30000);
+    tzToggleBtn?.addEventListener("click", () => {
+      if (!tzPopover) return;
+      const open = tzPopover.hasAttribute("hidden");
+      if (open) tzPopover.removeAttribute("hidden");
+      else tzPopover.setAttribute("hidden", "");
+      tzToggleBtn.setAttribute("aria-expanded", String(open));
+    });
+  }
 }

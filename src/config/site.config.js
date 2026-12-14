@@ -18,8 +18,83 @@ export const SITE_CONFIG = {
   //      - Get In Touch profile avatar
   // --------------------------------------------------------------------------
   avatarSrc: "assets/profile/avatar.png",
+  // Single-source CV PDF: swap the file inside assets/cv/ and update here once.
+  cvSrc: "assets/cv/Sutirtha_Guha_Majumder.pdf",
   personName: "Sutirtha Guha Majumder",
   shortName: "Sutirtha",
+
+  // --------------------------------------------------------------------------
+  // 1B. AVAILABILITY, WORK MODES & INTERNATIONAL TIMEZONE COORDINATION
+  // --------------------------------------------------------------------------
+  availability: {
+    statusPill: "AVAILABLE TO JOIN IMMEDIATELY · KOLKATA",
+    workModes: "Open to Remote · Hybrid · Onsite Opportunities",
+    timezoneSummary:
+      "Based in Kolkata, India (IST · UTC+5:30). Open to coordinating working hours with teams across the US, Europe and APAC.",
+    worldClocks: [
+      { label: "Kolkata (IST)", tz: "Asia/Kolkata" },
+      { label: "New York (US)", tz: "America/New_York" },
+      { label: "London (EU)", tz: "Europe/London" },
+      { label: "Singapore (APAC)", tz: "Asia/Singapore" }
+    ]
+  },
+
+  // --------------------------------------------------------------------------
+  // 1C. DUAL COUNTER-ROTATING ORBITAL SKILLS & ANALYTICS / WORLD PLACEHOLDER
+  // --------------------------------------------------------------------------
+  orbitSkills: {
+    // Inner Ring (Clockwise): Mobile & Offline Core
+    inner: [
+      { key: "android", label: "Android SDK / TV" },
+      { key: "java", label: "Java 11 / 17 / 23" },
+      { key: "kotlin", label: "Kotlin" },
+      { key: "flutter", label: "Flutter & Dart" },
+      { key: "sqlite", label: "SQLite & Room DB" }
+    ],
+    // Outer Ring (Counter-Clockwise): Backend, Cloud & Release Craft
+    outer: [
+      { key: "springboot", label: "Spring Boot 4" },
+      { key: "postgresql", label: "PostgreSQL" },
+      { key: "restapi", label: "REST APIs & OkHttp" },
+      { key: "firebase", label: "Firebase" },
+      { key: "git", label: "Git & GitHub CI/CD" },
+      { key: "aws", label: "AWS S3 & CloudFront" }
+    ]
+  },
+
+  beyondCode: {
+    gaming: {
+      handle: "DarkGoD_Plays",
+      tagline: "PC Gaming · VALORANT · Tactical FPS & Creator Desk",
+      desc: "Competitive PC gaming (VALORANT), framing highlights, tuning desktop hardware & graphics pipelines, and connecting with gaming communities across live platforms.",
+      links: [
+        { label: "YouTube", url: "https://youtube.com/@DarkGoD_Plays" },
+        { label: "Kick", url: "https://kick.com/darkgod-plays" },
+        { label: "Gaming IG", url: "https://instagram.com/darkgod_plays" }
+      ]
+    },
+    music: {
+      title: "Music & Tinkering",
+      desc: "Blending late-night synth & upbeat focus playlists with local-first hardware and software experiments — no cloud crutches required."
+    },
+    outdoors: {
+      title: "Bike Riding · Photography · Mountains & Sea",
+      desc: "Midnight highway loops on two wheels, framing stormy skies and candid geometry through photography, and recharging where misty hills meet the coast.",
+      instagram: "https://instagram.com/iamsgm10"
+    }
+  },
+
+  analytics: {
+    goatcounterCode: "sutirtha",
+    statsJsonUrl: "https://gist.githubusercontent.com/imSutirtha/56961e35255c45a5b7b6e9a1fae7450f/raw/stats.json"
+  },
+
+  worldPortal: {
+    label: "Explore my Little World",
+    hint: "Coming Soon · Buddz, Coco & Dodo",
+    href: "world/",
+    placeholderMode: true
+  },
 
   // --------------------------------------------------------------------------
   // 2. TAB METADATA & SOCIAL CONTACT SETTINGS
@@ -100,7 +175,7 @@ export const SITE_CONFIG = {
     {
       role: "Software Design Engineer",
       org: "ResearchRoma Analytics Pvt. Ltd. · Kolkata",
-      duration: "Jan 2025 – Present",
+      duration: "Jan 2025 – Oct 2026",
       points: [
         "<strong>QA &amp; Release Ownership:</strong> Directed regression testing, defect triage, and release-readiness sign-off for <strong>RomaScript</strong> across web and mobile stakeholders.",
         "<strong>Public Web Delivery:</strong> Engineered and refined <strong>romascript.com</strong> to present survey workflows clearly, paired with product walkthrough videos.",

@@ -87,11 +87,11 @@
 .btn-soft:hover { transform: translateY(-2px); background: var(--btn-sec-hover); }
 
 /* 3. Hero Section */
-.hero-section { padding: 100px 0 46px; }
+.hero-section { padding: 86px 0 42px; }
 .hero-stage {
   position: relative;
   overflow: hidden;
-  padding: clamp(28px, 4vw, 52px);
+  padding: clamp(24px, 3.2vw, 42px);
   background: var(--hero-stage-bg);
 }
 .hero-waves {
@@ -124,7 +124,7 @@
   font-weight: 600;
   letter-spacing: 0.05em;
   color: var(--accent-teal);
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 .live-dot {
   width: 8px;
@@ -165,12 +165,78 @@
   color: var(--tag-lav-ink);
 }
 .hero-summary {
-  margin: 0 0 24px;
-  font-size: 1rem;
-  line-height: 1.72;
+  margin: 0 0 16px;
+  font-size: 0.98rem;
+  line-height: 1.62;
   color: var(--ink-2);
   max-width: 60ch;
 }
+.availability-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.avail-chip,
+.tz-toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-1);
+  background: var(--hero-chip-bg);
+  backdrop-filter: blur(12px) saturate(185%);
+  -webkit-backdrop-filter: blur(12px) saturate(185%);
+  border: 1px solid var(--hero-chip-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+.tz-toggle-chip {
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.tz-toggle-chip:hover,
+.tz-toggle-chip[aria-expanded="true"] {
+  border-color: var(--accent-1);
+  transform: translateY(-1px);
+}
+.tz-overlap-tag {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--accent-1);
+  font-weight: 700;
+}
+.tz-popover {
+  margin: -6px 0 18px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--glass-inner);
+  border: 1px solid var(--hero-chip-border);
+  box-shadow: var(--hero-chip-shadow);
+}
+.tz-copy {
+  margin: 0 0 10px;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.tz-clocks-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.tz-clock-box {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--hero-chip-bg);
+  border: 1px solid var(--hairline);
+}
+.tz-clock-box strong { display: block; font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-1); }
+.tz-clock-box span { font-size: 0.69rem; color: var(--ink-3); }
+
 .hero-metrics {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -194,15 +260,16 @@
 .h-stat span { font-size: 0.73rem; color: var(--ink-3); }
 
 .cta-row {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   width: 100%;
 }
 .cta-row .btn-primary,
 .cta-row .btn-soft {
-  width: 100%;
-  padding: 12px 12px;
+  flex: 1 1 auto;
+  padding: 11px 13px;
+  font-size: 0.84rem;
   white-space: nowrap;
 }
 
@@ -241,18 +308,21 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.78rem;
+  gap: 8px;
+  font-size: 0.75rem;
   color: var(--ink-2);
-  padding: 0 4px;
+  padding: 0 2px;
 }
 .avail-tag {
   font-family: var(--font-mono);
-  font-size: 0.69rem;
+  font-size: 0.68rem;
   color: var(--tag-mint-ink);
   background: var(--tag-mint-bg);
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 999px;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* 4. Section Headings */
@@ -702,6 +772,58 @@ section { padding: 56px 0; scroll-margin-top: 96px; }
   transform: translateY(0);
 }
 
+/* Compact Tech Brand Icon Overlay Strip on Project Cards + Modal Chips */
+.card-tech-strip {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  pointer-events: auto;
+}
+.card-status-chip {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  padding-right: 4px;
+  border-right: 1px solid rgba(255, 255, 255, 0.18);
+  white-space: nowrap;
+}
+.card-tech-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.tech-ico-pill {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.10);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.tech-ico-pill:hover {
+  transform: scale(1.16);
+  background: rgba(255, 255, 255, 0.22);
+}
+.modal-tech-chip {
+  background: var(--glass-inner);
+  color: var(--ink-1);
+  border: 1px solid var(--hairline);
+  padding: 5px 11px;
+  font-size: 0.72rem;
+}
+
 /* 10. GitHub Footprint & Engineering Principle */
 .gh-grid {
   display: grid;
@@ -929,7 +1051,7 @@ body.modal-open {
 @media (max-width: 1020px) {
   .hero-grid, .prod-grid, .exp-body-grid, .edu-grid, .gh-grid, .contact-shell { grid-template-columns: 1fr; }
   .hero-metrics { grid-template-columns: repeat(2, 1fr); }
-  .cta-row { grid-template-columns: repeat(2, 1fr); }
+  .tz-clocks-grid { grid-template-columns: repeat(2, 1fr); }
   .exp-track { height: 220vh; }
   .exp-stage {
     position: sticky;

@@ -19,6 +19,19 @@ export function applySingleProfileAvatar(avatarSrc) {
 }
 
 /**
+ * Hydrate every CV link/button marked with [data-cv] from a single file path.
+ * Drop an updated PDF into assets/cv/ and update SITE_CONFIG.cvSrc once.
+ */
+export function applySingleCvDocument(cvSrc) {
+  if (!cvSrc) return;
+  qsa("a[data-cv]").forEach(link => {
+    link.setAttribute("href", cvSrc);
+    const fileName = cvSrc.split("/").pop() || "Resume.pdf";
+    link.setAttribute("download", fileName);
+  });
+}
+
+/**
  * Prevents casual right-click inspect menus, image dragging, and common browser
  * DevTools shortcut combinations across the document.
  */

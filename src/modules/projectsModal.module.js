@@ -11,13 +11,43 @@
  */
 
 import { PROJECTS } from "../data/projects.data.js";
+import { ensureTechSpriteLoaded, renderTechIconBadge, renderTechModalChip } from "../utils/techIcons.util.js";
+
+function mapStackToTechKey(label) {
+  const s = label.toLowerCase();
+  if (s.includes("java 23")) return "openjdk";
+  if (s.includes("java")) return "java";
+  if (s.includes("android")) return "android";
+  if (s.includes("kotlin")) return "kotlin";
+  if (s.includes("flutter")) return "flutter";
+  if (s.includes("dart")) return "dart";
+  if (s.includes("sqlite") || s.includes("room")) return "sqlite";
+  if (s.includes("spring")) return "springboot";
+  if (s.includes("postgres")) return "postgresql";
+  if (s.includes("hibernate")) return "hibernate";
+  if (s.includes("maven")) return "maven";
+  if (s.includes("firebase")) return "firebase";
+  if (s.includes(".net") || s.includes("winui")) return "dotnet";
+  if (s.includes("obs")) return "obsstudio";
+  if (s.includes("github")) return "github";
+  if (s.includes("git")) return "git";
+  if (s.includes("material")) return "material";
+  if (s.includes("retrofit") || s.includes("okhttp") || s.includes("rest") || s.includes("tls")) return "restapi";
+  if (s.includes("shell") || s.includes("powershell")) return "terminal";
+  return "gradle";
+}
 
 function buildProjectCardHTML(p, idx) {
+  const icons = (p.techKeys || []).slice(0, 4).map(k => renderTechIconBadge(k, 14)).join("");
   return `
     <div class="stage-slot" data-slot="${idx}" data-id="${p.id}">
       <div class="project-tilt-card" data-id="${p.id}" data-surface="${p.surface}" tabindex="0" role="button" aria-label="Open ${p.title} case study">
         <div class="card-layout" data-surface="${p.surface}">
           <img class="studio-banner-img" data-surface="${p.surface}" src="${p.img}" alt="${p.title}" loading="lazy" />
+          <div class="card-tech-strip" aria-label="Core technologies">
+            ${p.status ? `<span class="card-status-chip">${p.status}</span>` : ""}
+            ${icons ? `<div class="card-tech-icons">${icons}</div>` : ""}
+          </div>
           <span class="studio-hover-pill">Case Study ↗</span>
         </div>
         <div class="tilt-glare"><div class="tilt-glare-inner"></div></div>
@@ -27,6 +57,7 @@ function buildProjectCardHTML(p, idx) {
 }
 
 export function initProjectsModal(onStageMoved) {
+  ensureTechSpriteLoaded();
   const stageViewport = document.getElementById("stageViewport");
   const stageTrack = document.getElementById("stageTrack");
   const stageFocusedName = document.getElementById("stageFocusedName");
@@ -118,7 +149,7 @@ export function initProjectsModal(onStageMoved) {
     }
 
     document.getElementById("mStack").innerHTML = p.stack
-      .map(s => `<span class="tag-float" style="background:var(--glass-inner);color:var(--ink-1);border:1px solid var(--hairline);">${s}</span>`)
+      .map(s => renderTechModalChip(mapStackToTechKey(s), s))
       .join("");
 
     document.getElementById("mLink").innerHTML = p.link

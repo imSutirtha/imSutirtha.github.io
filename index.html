@@ -48,6 +48,7 @@
   <link rel="stylesheet" href="src/styles/tokens.css" />
   <link rel="stylesheet" href="src/styles/glass-nav.css" />
   <link rel="stylesheet" href="src/styles/sections.css" />
+  <link rel="stylesheet" href="src/styles/orbit-beyond.css" />
 </head>
 
 <body oncontextmenu="return false">
@@ -135,6 +136,14 @@
       <span class="material-symbols-outlined">arrow_upward</span>
     </button>
   </div>
+  <!-- Floating Bottom-Left "Explore my Little World" Liquid Glass Invitation -->
+  <div class="world-portal-wrap">
+    <button type="button" class="world-portal-btn" id="worldPortalBtn" aria-label="Explore my Little World">
+      <span class="world-orb-icon" aria-hidden="true">✦</span>
+      <span class="world-btn-label">Explore my Little World</span>
+      <span class="world-btn-hint">Buddz · Coco · Dodo ↗</span>
+    </button>
+  </div>
 
   <!-- Desktop Liquid Glass Top Navigation -->
   <div class="top-nav-wrap">
@@ -152,6 +161,7 @@
         <a href="#education" class="nav-link">Education</a>
         <a href="#projects" class="nav-link">Projects</a>
         <a href="#github" class="nav-link">GitHub</a>
+        <a href="#beyond" class="nav-link">Life</a>
         <a href="#contact" class="nav-link">Contact</a>
       </div>
     </nav>
@@ -177,6 +187,7 @@
         <a href="#education" class="cam-mode" data-sec="education">Education</a>
         <a href="#projects" class="cam-mode" data-sec="projects">Projects</a>
         <a href="#github" class="cam-mode" data-sec="github">GitHub</a>
+        <a href="#beyond" class="cam-mode" data-sec="beyond">Life</a>
         <a href="#contact" class="cam-mode" data-sec="contact">Contact</a>
       </div>
     </div>
@@ -191,7 +202,8 @@
     <a href="#education" class="rail-dot" data-sec="education" data-label="05 · Education"></a>
     <a href="#projects" class="rail-dot" data-sec="projects" data-label="06 · Projects"></a>
     <a href="#github" class="rail-dot" data-sec="github" data-label="07 · GitHub"></a>
-    <a href="#contact" class="rail-dot" data-sec="contact" data-label="08 · Contact"></a>
+    <a href="#beyond" class="rail-dot" data-sec="beyond" data-label="08 · Beyond Code"></a>
+    <a href="#contact" class="rail-dot" data-sec="contact" data-label="09 · Contact"></a>
   </aside>
 
   <main class="container">
@@ -231,14 +243,14 @@
           <div>
             <div class="status-pill">
               <span class="live-dot"></span>
-              <span>SOFTWARE DESIGN ENGINEER · KOLKATA</span>
+              <span>AVAILABLE TO JOIN IMMEDIATELY · KOLKATA</span>
             </div>
 
             <h1 class="hero-title">Sutirtha Guha Majumder</h1>
 
             <div class="hero-roles">
               <span>Android Application Developer</span>
-              <span class="role-chip">Java · REST APIs · Spring Boot · Flutter</span>
+              <span class="role-chip">Java · Kotlin · REST APIs · Spring Boot · Flutter</span>
             </div>
 
             <p class="hero-summary">
@@ -246,6 +258,20 @@
               offline-first Android engines handling 5,000+ daily field records to air-gapped media vaults, Flutter
               utility suites, and layered Spring Boot APIs.
             </p>
+
+            <div class="availability-strip">
+              <span class="avail-chip">Open to Remote · Hybrid · Onsite Opportunities</span>
+              <button type="button" class="tz-toggle-chip" id="tzToggleBtn" aria-expanded="false"
+                title="View live Kolkata IST &amp; international overlap clocks">
+                <span aria-hidden="true">🕒</span>
+                <span id="tzLiveIst">Kolkata · IST (UTC+5:30)</span>
+                <span class="tz-overlap-tag">US · EU · APAC ▾</span>
+              </button>
+            </div>
+            <div class="tz-popover" id="tzPopover" hidden>
+              <p class="tz-copy" id="tzSummaryText"></p>
+              <div class="tz-clocks-grid" id="tzClocksGrid"></div>
+            </div>
 
             <div class="hero-metrics">
               <div class="h-stat"><strong>4+ Years</strong><span>Production Ownership</span></div>
@@ -262,21 +288,26 @@
                   <path d="m12 5 7 7-7 7" />
                 </svg>
               </a>
+              <a data-cv href="assets/cv/Sutirtha_Guha_Majumder.pdf" download="Sutirtha_Guha_Majumder.pdf" class="btn-soft">Download CV ↓</a>
               <a href="#contact" class="btn-soft">Get In Touch</a>
               <a href="https://github.com/imSutirtha" target="_blank" rel="noreferrer" class="btn-soft">GitHub ↗</a>
-              <a href="https://linkedin.com/in/iamsutirtha" target="_blank" rel="noreferrer" class="btn-soft">LinkedIn
-                ↗</a>
+              <a href="https://linkedin.com/in/iamsutirtha" target="_blank" rel="noreferrer" class="btn-soft">LinkedIn ↗</a>
             </div>
           </div>
 
-          <div class="portrait-card">
-            <div class="portrait-frame">
-              <img data-avatar src="assets/profile/avatar.png" alt="Sutirtha Guha Majumder" />
+          <div class="portrait-card orbit-mode">
+            <div class="orbit-stage" id="orbitStage" aria-label="Skills orbiting portrait">
+              <div class="orbit-ring-plane outer" id="orbitOuterPlane"></div>
+              <div class="orbit-ring-plane inner" id="orbitInnerPlane"></div>
+              <div class="orbit-portrait-center" id="orbitPortraitCenter">
+                <img data-avatar src="assets/profile/avatar.png" alt="Sutirtha Guha Majumder" />
+              </div>
+              <div class="orbit-tooltip" id="orbitTooltip" role="tooltip"></div>
             </div>
-            <div class="portrait-foot">
-              <span><strong>Kolkata, India</strong> · IST</span>
-              <span class="avail-tag">Open to Collaborate</span>
-            </div>
+            <!-- <div class="portrait-foot">
+              <span><strong>Kolkata, India</strong> · IST (UTC+5:30)</span>
+              <span class="avail-tag">Open to Work</span>
+            </div> -->
           </div>
         </div>
       </div>
@@ -396,7 +427,7 @@
           <div class="sec-kicker">Career Progression</div>
           <h2 class="sec-title">Professional Experience</h2>
         </div>
-        <!-- <p class="sec-sub">Sequential engineering roles spanning offline field data systems, native Android releases, and cross-platform architecture.</p> -->
+        <!-- <p class="sec-sub">Sequential engineering roles spanning offline field data systems, native Android releases, and cross-platform delivery.</p> -->
       </div>
 
       <div class="exp-track" id="expTrack">
@@ -406,7 +437,7 @@
               <h3 class="exp-role-title" id="expRole">Software Design Engineer</h3>
               <div class="exp-org-sub" id="expOrg">ResearchRoma Analytics Pvt. Ltd. · Kolkata</div>
             </div>
-            <span class="exp-duration-pill" id="expDuration">Jan 2025 – Present</span>
+            <span class="exp-duration-pill" id="expDuration">Jan 2025 – Oct 2026</span>
           </div>
 
           <div class="exp-body-grid" id="expBodyGrid">
@@ -491,7 +522,7 @@
           <div class="sec-kicker">Selected Craft &amp; Labs</div>
           <h2 class="sec-title">Project Showcase</h2>
         </div>
-        <!-- <p class="sec-sub">Production mobile applications, Android TV interfaces, local-first vaults, and backend services.</p> -->
+        <!-- <p class="sec-sub">Production mobile applications, Android TV interfaces, local-first vaults, adaptive mood platforms, and backend services.</p> -->
       </div>
 
       <div class="stage-viewport" id="stageViewport">
@@ -567,14 +598,71 @@
       </div>
     </section>
 
-    <!-- 08. GET IN TOUCH -->
+    <!-- 08. LIFE OUTSIDE THE EDITOR -->
+    <section id="beyond" data-track="beyond">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Beyond Code</div>
+          <h2 class="sec-title">Life Outside the Editor</h2>
+        </div>
+        <!-- <p class="sec-sub">Competitive gaming, music, open roads with photography gear, and quiet hours building local-first projects.</p> -->
+      </div>
+
+      <div class="beyond-bento">
+        <article class="glass-card beyond-card gaming">
+          <div>
+            <div class="beyond-head">
+              <div>
+                <div class="beyond-kicker">PC Gaming · Content Creation</div>
+                <h3>DarkGoD_Plays</h3>
+              </div>
+              <span class="prod-tag internal">VALORANT</span>
+            </div>
+            <p id="beyondGamingDesc">
+              Competitive PC gaming (VALORANT), framing tactical highlights, tuning hardware &amp; graphics pipelines, and sharing sessions across live creator channels.
+            </p>
+          </div>
+          <div class="beyond-tags" id="beyondGamingLinks"></div>
+        </article>
+
+        <div class="beyond-col-stack">
+          <article class="glass-card beyond-card music">
+            <div>
+              <div class="beyond-head">
+                <div>
+                  <div class="beyond-kicker">Sound &amp; Craft</div>
+                  <h3>Music &amp; Tinkering</h3>
+                </div>
+                <div class="eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              </div>
+              <p>Late-night synth playlists paired with local-first hardware and Android/desktop experiments without cloud lock-in.</p>
+            </div>
+          </article>
+
+          <article class="glass-card beyond-card horizon">
+            <div>
+              <div class="beyond-head">
+                <div>
+                  <div class="beyond-kicker">Travel · Outdoors</div>
+                  <h3>Bike Riding, Photography &amp; Horizons</h3>
+                </div>
+                <a class="c-chip" href="https://instagram.com/iamsgm10" target="_blank" rel="noreferrer" style="padding:5px 11px;font-size:0.74rem;">@iamsgm10 ↗</a>
+              </div>
+              <p>Night highway rides, framing fleeting street light and stormy skies, and unplugging across misty mountains and the sea.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09. GET IN TOUCH -->
     <section id="contact" class="contact-section" data-track="contact">
       <div class="sec-head">
         <div>
           <div class="sec-kicker">Start a Conversation</div>
           <h2 class="sec-title">Get In Touch</h2>
         </div>
-        <!-- <p class="sec-sub">Open to Android engineering roles, Java / Spring Boot backend collaboration, and product architecture consulting.</p> -->
+        <!-- <p class="sec-sub">Open to Android, Java / Spring Boot, and full-cycle mobile roles — remote, hybrid, or onsite with immediate availability.</p> -->
       </div>
 
       <div class="glass-card contact-shell">
@@ -642,7 +730,7 @@
               <a class="c-chip" href="https://linkedin.com/in/iamsutirtha" target="_blank" rel="noreferrer">LinkedIn
                 ↗</a>
               <a class="c-chip" href="https://github.com/imSutirtha" target="_blank" rel="noreferrer">GitHub ↗</a>
-              <a class="c-chip" href="https://instagram.com/iam_sgm_10" target="_blank" rel="noreferrer">Instagram ↗</a>
+              <a class="c-chip" href="https://instagram.com/iamsgm10" target="_blank" rel="noreferrer">Instagram ↗</a>
               <a class="c-chip" href="https://paypal.me/iamsgm10?country.x=IN&locale.x=en_GB" target="_blank"
                 rel="noreferrer">PayPal Support ↗</a>
             </div>
@@ -706,9 +794,40 @@
     </section>
 
     <footer class="site-footer">
-      <span>© 2026 Sutirtha Guha Majumder · Kolkata, India</span>
+      <div class="visitor-stats-pill" id="visitorStatsPill" hidden>
+        <span aria-hidden="true">◉</span>
+        <span id="visitorStatsText"></span>
+      </div>
+      <div>© 2026 Sutirtha Guha Majumder · Kolkata, India</div>
     </footer>
   </main>
+
+  <!-- Volumetric Cloud Transition Curtain (Placeholder Preview -> Stage 2 /world/) -->
+  <div class="cloud-curtain" id="cloudCurtain" aria-hidden="true">
+    <div class="cloud-wing left"></div>
+    <div class="cloud-wing right"></div>
+    <div class="cloud-emblem">✦ Entering Little World…</div>
+  </div>
+
+  <!-- Interactive World Placeholder Modal (Replaced directly by /world/ in Stage 2) -->
+  <div class="modal-bg" id="worldTeaserBg" role="dialog" aria-modal="true" aria-labelledby="wtTitle">
+    <div class="glass-card modal-box" style="max-width:600px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <span class="tag-float" style="background:var(--tag-lav-bg);color:var(--tag-lav-ink);">Stage 2 · In Development</span>
+        <button type="button" class="btn-soft" id="worldTeaserClose" style="padding:7px 14px;">Return to Portfolio</button>
+      </div>
+      <h2 id="wtTitle" style="margin:0 0 8px;font-family:var(--font-display);">Sutirtha’s Little World — Coming Soon</h2>
+      <p style="margin:0;color:var(--ink-2);line-height:1.65;">
+        An interactive dusk-pastel pixel sanctuary is being crafted for Stage 2 — complete with walking &amp; riding modes, companion interactions, randomized townsfolk conversations, and playable landmark interiors.
+      </p>
+      <div class="world-teaser-grid">
+        <div class="world-teaser-pill"><strong>Buddz</strong><span>Ride or park beside landmarks</span></div>
+        <div class="world-teaser-pill"><strong>Coco &amp; Dodo</strong><span>Walk together, pat &amp; play</span></div>
+        <div class="world-teaser-pill"><strong>5 Districts</strong><span>Projects, Chill Zone &amp; more</span></div>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:0.76rem;color:var(--ink-3);">Route reserved cleanly at <code style="color:var(--accent-1);">/world/</code></div>
+    </div>
+  </div>
 
   <!-- Case Study Popup Modal (Displays Animated HD GIF + Uncropped Screenshots) -->
   <div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="mTitle">

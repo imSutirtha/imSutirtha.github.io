@@ -1,0 +1,35 @@
+name: Sync GoatCounter Visitor Stats
+
+on:
+  schedule:
+    - cron: "0 */3 * * *"
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    if: ${{ secrets.GOATCOUNTER_API_TOKEN != '' && vars.GOATCOUNTER_SITE_CODE != '' && vars.STATS_GIST_ID != '' && secrets.GIST_TOKEN != '' }}
+    steps:
+      - name: Fetch All-Time and 30-Day Visitor Stats from GoatCounter
+        run: |
+          END_DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          START_30D=$(date -u -d "30 days ago" +%Y-%m-%dT%H:%M:%SZ)
+          RES_ALL=$(curl -sf -H "Content-Type: application/json" \
+            -H "Authorization: Bearer ${{ secrets.GOATCOUNTER_API_TOKEN }}" \
+            "https://${{ vars.GOATCOUNTER_SITE_CODE }}.goatcounter.com/api/v0/stats/total?start=2025-01-01T00:00:00Z&end=${END_DATE}")
+          RES_30D=$(curl -sf -H "Content-Type: application/json" \
+            -H "Authorization: Bearer ${{ secrets.GOATCOUNTER_API_TOKEN }}" \
+            "https://${{ vars.GOATCOUNTER_SITE_CODE }}.goatcounter.com/api/v0/stats/total?start=${START_30D}&end=${END_DATE}")
+          ALL_TIME=$(echo "$RES_ALL" | jq -r '.total // 0')
+          LAST_30D=$(echo "$RES_30D" | jq -r '.total // 0')
+          echo "{\"allTimeVisitors\":${ALL_TIME},\"last30dVisitors\":${LAST_30D},\"updatedAt\":\"${END_DATE}\"}" > stats.json
+          cat stats.json
+
+      - name: Push Cached Stats to Public Gist
+        run: |
+          CONTENT=$(jq -Rs . < stats.json)
+          curl -sf -X PATCH \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${{ secrets.GIST_TOKEN }}" \
+            "https://api.github.com/gists/${{ vars.STATS_GIST_ID }}" \
+            -d "{\"files\":{\"stats.json\":{\"content\":${CONTENT}}}}"

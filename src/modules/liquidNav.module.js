@@ -136,6 +136,7 @@ export function initLiquidNavigation() {
   const trackedSections = qsa("[data-track]");
   const themeToggle = document.getElementById("themeToggle");
   const goTopBtn = document.getElementById("goTopBtn");
+  const worldPortalBtn = document.getElementById("worldPortalBtn");
 
   attachFluidPointerPhysics(topNav);
   attachFluidPointerPhysics(mobileCamDock);
@@ -209,7 +210,7 @@ export function initLiquidNavigation() {
       mobileBrandPill.setAttribute("data-item-tone", tone);
     }
 
-    [themeToggle, goTopBtn].forEach(btn => {
+    [themeToggle, goTopBtn, worldPortalBtn].forEach(btn => {
       if (!btn) return;
       const r = btn.getBoundingClientRect();
       if (r.width <= 0) return;

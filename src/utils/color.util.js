@@ -44,6 +44,9 @@ export function sampleSurfaceLuminance(x, y, isDarkTheme) {
       el.closest(".ios-camera-dock-wrap") ||
       el.closest(".theme-fab-wrap") ||
       el.closest(".go-top-wrap") ||
+      el.closest(".world-portal-wrap") ||
+      el.closest("#cloudCurtain") ||
+      el.closest("#worldTeaserBg") ||
       el.closest("#preloader") ||
       el.closest("#modalBg") ||
       el.classList.contains("tilt-glare") ||
