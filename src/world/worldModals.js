@@ -384,4 +384,197 @@ export class WorldModalController {
       onExitToPortfolio?.();
     });
   }
+
+  openMailbox() {
+    worldSound.playChime();
+    if (!this.modalBox || !this.modalBg) return;
+
+    this.modalBox.innerHTML = `
+      ${this.renderHeader("Island Post · Direct Message", "Get In Touch Mailbox", `Direct delivery to ${SITE_CONFIG.email || "iamsgm10@gmail.com"}`)}
+      <form id="worldMailForm" novalidate style="display:grid;gap:12px;">
+        <div class="field-wrap">
+          <label class="field-group" id="wmFgName">
+            <input type="text" id="wmName" placeholder="Your Full Name" required />
+          </label>
+          <div class="field-err" id="wmErrName" aria-live="polite"></div>
+        </div>
+        <div class="field-wrap">
+          <label class="field-group" id="wmFgEmail">
+            <input type="email" id="wmEmail" placeholder="Email Address" required />
+          </label>
+          <div class="field-err" id="wmErrEmail" aria-live="polite"></div>
+        </div>
+        <div class="field-wrap">
+          <label class="field-group" id="wmFgPhone">
+            <input type="tel" id="wmPhone" placeholder="Phone Number (Optional)" />
+          </label>
+        </div>
+        <div class="field-wrap">
+          <label class="field-group area" id="wmFgMsg">
+            <textarea id="wmMsg" placeholder="Share details about your role, project scope, or inquiry..." required></textarea>
+          </label>
+          <div class="field-err" id="wmErrMsg" aria-live="polite"></div>
+        </div>
+        <div class="form-footer">
+          <span id="wmStatus" class="form-status-pill" aria-live="polite"></span>
+          <button type="submit" class="btn-primary" id="wmSubmitBtn">Send Message →</button>
+        </div>
+      </form>
+    `;
+
+    this.bindCloseButton();
+    const form = this.modalBox.querySelector("#worldMailForm");
+    const nameIn = this.modalBox.querySelector("#wmName");
+    const emailIn = this.modalBox.querySelector("#wmEmail");
+    const phoneIn = this.modalBox.querySelector("#wmPhone");
+    const msgIn = this.modalBox.querySelector("#wmMsg");
+    const status = this.modalBox.querySelector("#wmStatus");
+    const submitBtn = this.modalBox.querySelector("#wmSubmitBtn");
+
+    const setErr = (fgId, errId, text) => {
+      const fg = this.modalBox.querySelector(`#${fgId}`);
+      const err = this.modalBox.querySelector(`#${errId}`);
+      if (fg) fg.classList.toggle("is-invalid", Boolean(text));
+      if (err) {
+        err.textContent = text || "";
+        err.classList.toggle("show", Boolean(text));
+      }
+    };
+
+    nameIn?.addEventListener("input", () => setErr("wmFgName", "wmErrName", ""));
+    emailIn?.addEventListener("input", () => setErr("wmFgEmail", "wmErrEmail", ""));
+    msgIn?.addEventListener("input", () => setErr("wmFgMsg", "wmErrMsg", ""));
+
+    form?.addEventListener("submit", async e => {
+      e.preventDefault();
+      const name = nameIn?.value.trim() || "";
+      const email = emailIn?.value.trim() || "";
+      const phone = phoneIn?.value.trim() || "";
+      const msg = msgIn?.value.trim() || "";
+      let ok = true;
+
+      if (name.length < 2) {
+        setErr("wmFgName", "wmErrName", "Please enter your name.");
+        ok = false;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setErr("wmFgEmail", "wmErrEmail", "Please enter a valid email address.");
+        ok = false;
+      }
+      if (msg.length < 6) {
+        setErr("wmFgMsg", "wmErrMsg", "Please add a short message.");
+        ok = false;
+      }
+      if (!ok) return;
+
+      const endpoint = SITE_CONFIG.contactEndpoint;
+      if (!endpoint) {
+        const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+        const body = encodeURIComponent(`${msg}\n\n— ${name} (${email}${phone ? `, ${phone}` : ""})`);
+        window.location.href = `mailto:${SITE_CONFIG.email}?subject=${subject}&body=${body}`;
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (status) {
+        status.classList.remove("is-err");
+        status.textContent = "Sending via Island Post…";
+      }
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ name, email, phone: phone || "Not provided", message: msg, source: "Little World Mailbox" })
+        });
+        if (!res.ok) throw new Error("Send failed");
+        form.reset();
+        if (status) status.textContent = "Message delivered cleanly! Expect a reply soon.";
+      } catch {
+        if (status) {
+          status.classList.add("is-err");
+          status.textContent = `Could not send automatically — email ${SITE_CONFIG.email} directly.`;
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+
+    this.modalBg.classList.add("open");
+    this.modalBox.scrollTop = 0;
+  }
+
+  openControlsGuide() {
+    worldSound.playChime();
+    if (!this.modalBox || !this.modalBg) return;
+
+    const rows = [
+      ["WASD / Arrow Keys / Click or Tap", "Walk or cruise smoothly across roads, plazas, and piers (click/tap anywhere to auto-path)."],
+      ["R Key or Ride Buddz", "Mount Buddz for faster island cruising with headlamp light, or park Buddz cleanly beside you."],
+      ["P Key or Pat Coco & Dodo", "Give Coco & Dodo pats for floating hearts — pat 3 times to trigger their orbit dance!"],
+      ["Enter / Space / Tap Prompt", "Enter nearby Landmark buildings, inspect hidden Discovery Spots, or open the MAIL Postbox."],
+      ["Walk Up to AI Neighbors", "Approach Claude, ChatGPT, Gemini, Grok, Perplexity, or Copilot at their stations for a 2-turn chat."],
+      ["Mobile Touch Deck", "Use the bottom-left D-Pad to move and right-side buttons to Ride Buddz, Pat, or Inspect nearby."],
+      ["Esc / Close", "Close any open Landmark drawer, chat bubble, or the Get In Touch Mailbox."]
+    ];
+
+    this.modalBox.innerHTML = `
+      ${this.renderHeader("Island Guide · Quick Reference", "Controls & Interactions", "Everything you can do across Sutirtha’s Little World")}
+      <div style="display:grid;gap:9px;">
+        ${rows.map(([keys, desc]) => `
+          <div class="gh-box" style="display:grid;gap:4px;">
+            <strong style="font-family:var(--font-mono);font-size:0.78rem;color:var(--accent-1);">${keys}</strong>
+            <span style="font-size:0.84rem;color:var(--ink-2);line-height:1.45;">${desc}</span>
+          </div>
+        `).join("")}
+      </div>
+    `;
+    this.bindCloseButton();
+    this.modalBg.classList.add("open");
+    this.modalBox.scrollTop = 0;
+  }
+
+  openPassport() {
+    worldSound.playChime();
+    if (!this.modalBox || !this.modalBg) return;
+
+    const hints = {
+      "sunset-bench": "Southwest corner near the evening bench",
+      "photo-corner": "East end of the main avenue overlooking the water",
+      "snack-bush": "West meadow just south of the cobblestone avenue"
+    };
+
+    this.modalBox.innerHTML = `
+      ${this.renderHeader("Island Passport", `${this.stamps.size} / ${TOTAL_STAMPS} Discovered`, "Track all 5 main districts and 3 hidden ✦ spots across the island")}
+      <div style="display:grid;gap:10px;">
+        <div class="gh-box">
+          <strong style="font-size:0.86rem;margin-bottom:6px;display:block;">Main Districts (5)</strong>
+          <div style="display:grid;gap:6px;">
+            ${LANDMARKS.map(l => {
+              const done = this.stamps.has(l.id);
+              return `<div style="display:flex;justify-content:space-between;font-size:0.84rem;color:${done ? "var(--ink-1)" : "var(--ink-3)"};">
+                <span>${done ? "✓" : "○"} ${l.title}</span>
+                <span style="font-family:var(--font-mono);font-size:0.72rem;">${done ? "Visited" : "Unvisited"}</span>
+              </div>`;
+            }).join("")}
+          </div>
+        </div>
+        <div class="gh-box">
+          <strong style="font-size:0.86rem;margin-bottom:6px;display:block;">Hidden ✦ Discovery Spots (3)</strong>
+          <div style="display:grid;gap:8px;">
+            ${EASTER_EGGS.map(e => {
+              const done = this.stamps.has(e.id);
+              return `<div style="display:flex;justify-content:space-between;gap:8px;font-size:0.84rem;color:${done ? "var(--ink-1)" : "var(--ink-2)"};">
+                <span>${done ? "✓" : "✦"} ${e.label}</span>
+                <span style="font-size:0.74rem;color:var(--ink-3);text-align:right;">${done ? "Discovered" : (hints[e.id] || "Explore island")}</span>
+              </div>`;
+            }).join("")}
+          </div>
+        </div>
+      </div>
+    `;
+    this.bindCloseButton();
+    this.modalBg.classList.add("open");
+    this.modalBox.scrollTop = 0;
+  }
 }

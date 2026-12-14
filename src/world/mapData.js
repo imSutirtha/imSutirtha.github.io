@@ -73,6 +73,13 @@ export const LANDMARKS = [
   }
 ];
 
+export const MAILBOX_SPOT = {
+  id: "mailbox",
+  label: "Mailbox · Get In Touch",
+  x: 18,
+  y: 14
+};
+
 export const EASTER_EGGS = [
   {
     id: "sunset-bench",
@@ -109,87 +116,87 @@ export const EASTER_EGGS = [
   }
 ];
 
-// 10 Approved Preset Randomized Conversation Topics (strictly naming Buddz, Coco & Dodo)
+// 10 Approved Preset Randomized Conversation Topics (NPC message -> Sutirtha reply)
 export const NPC_TOPICS = [
   {
     topic: "Buddz & Midnight Highway Loops",
     lines: [
-      "“Still taking Buddz out past midnight across Vidyasagar Setu?”",
-      "“Always — nothing clears a head full of stack traces like midnight air on Buddz.”"
+      "Still taking Buddz out past midnight across Vidyasagar Setu?",
+      "Always — nothing clears a head full of stack traces like midnight air on Buddz."
     ]
   },
   {
     topic: "Coco vs. Dodo House Rules",
     lines: [
-      "“How do Coco and Dodo behave during evening walks?”",
-      "“Coco negotiates extra snacks with charm; Dodo runs quiet security patrol at every corner.”"
+      "How do Coco and Dodo behave during evening walks?",
+      "Coco negotiates extra snacks with charm; Dodo runs quiet security patrol at every corner."
     ]
   },
   {
     topic: "Mountains vs. Sea",
     lines: [
-      "“Misty mountains or coastal sea waves for a weekend reset?”",
-      "“Hard choice — cold mountain air sharpens clarity, while ocean waves mute every notification.”"
+      "Misty mountains or coastal sea waves for a weekend reset?",
+      "Hard choice — cold mountain air sharpens clarity, while ocean waves mute every notification."
     ]
   },
   {
     topic: "Framing Stormy Light",
     lines: [
-      "“Spotted your lens near the pier — what do you love photographing most?”",
-      "“Calm skies right before rainstorms, street geometry, and candid outdoor frames.”"
+      "Spotted your lens near the pier — what do you love photographing most?",
+      "Calm skies right before rainstorms, street geometry, and candid outdoor frames."
     ]
   },
   {
     topic: "Monsoon Chai & Offline Sync",
     lines: [
-      "“Kolkata monsoon dropouts slow your deployments?”",
-      "“They actually stress-test offline SQLite retries better than any lab simulator!”"
+      "Kolkata monsoon dropouts slow your deployments?",
+      "They actually stress-test offline SQLite retries better than any lab simulator!"
     ]
   },
   {
     topic: "DarkGoD_Plays Sessions",
     lines: [
-      "“Queueing a late-night co-op or tactical FPS session on DarkGoD_Plays?”",
-      "“Always — warm-up aim, clean comms, and great squad moments across every genre.”"
+      "Queueing a late-night co-op or tactical FPS session on DarkGoD_Plays?",
+      "Always — warm-up aim, clean comms, and great squad moments across every genre."
     ]
   },
   {
     topic: "Zero-Telemetry Craft",
     lines: [
-      "“Why engineer apps like Gallery and DimiBox to run completely offline?”",
-      "“Users deserve fast, local-first tools without mandatory accounts or tracking scripts.”"
+      "Why engineer apps like Gallery and DimiBox to run completely offline?",
+      "Users deserve fast, local-first tools without mandatory accounts or tracking scripts."
     ]
   },
   {
     topic: "Spring Boot Clean Boundaries",
     lines: [
-      "“One backend rule you never compromise on?”",
-      "“Strict Controller → Service → Repository layers with @RestControllerAdvice handling contracts.”"
+      "One backend rule you never compromise on?",
+      "Strict Controller → Service → Repository layers with @RestControllerAdvice handling contracts."
     ]
   },
   {
     topic: "Music & Late-Night Builds",
     lines: [
-      "“What soundtrack powers deep-focus hours here?”",
-      "“Synth loops and calm rhythms — pairing atmosphere with tactile glass craft.”"
+      "What soundtrack powers deep-focus hours here?",
+      "Synth loops and calm rhythms — pairing atmosphere with tactile glass craft."
     ]
   },
   {
     topic: "IST & Global Collaboration",
     lines: [
-      "“Working out of Kolkata with international teams sounds busy.”",
-      "“IST (UTC+5:30) actually bridges APAC mornings, EU afternoons, and US overlaps neatly.”"
+      "Working out of Kolkata with international teams sounds busy.",
+      "IST (UTC+5:30) actually bridges APAC mornings, EU afternoons, and US overlaps neatly."
     ]
   }
 ];
 
 export const NPC_CAST = [
-  { id: "n0", name: "Ananya", activity: "Sketching by Plaza", sprite: "npc_0", x: 14, y: 12, route: [[14, 12], [17, 12]] },
-  { id: "n1", name: "Rohan", activity: "Chai Kiosk Break", sprite: "npc_1", x: 25, y: 15, route: [[25, 15], [28, 15]] },
-  { id: "n2", name: "Meera", activity: "Evening Jogger", sprite: "npc_2", x: 16, y: 17, route: [[16, 17], [24, 17]] },
-  { id: "n3", name: "Arjun", activity: "Listening to Synth", sprite: "npc_3", x: 28, y: 10, route: [[28, 10], [28, 14]] },
-  { id: "n4", name: "Neha", activity: "Plaza Stroll", sprite: "npc_4", x: 13, y: 9, route: [[13, 9], [16, 9]] },
-  { id: "n5", name: "Kabir", activity: "Street Photographer", sprite: "npc_5", x: 23, y: 24, route: [[21, 24], [24, 24]] }
+  { id: "n0", name: "Claude", activity: "Sketching", sprite: "npc_0", x: 14, y: 10, workDir: "left" },
+  { id: "n1", name: "ChatGPT", activity: "Chai Stall", sprite: "npc_1", x: 25, y: 15, workDir: "up" },
+  { id: "n2", name: "Gemini", activity: "Synth Deck", sprite: "npc_2", x: 16, y: 17, workDir: "up" },
+  { id: "n3", name: "Grok", activity: "Stargazing", sprite: "npc_3", x: 28, y: 10, workDir: "right" },
+  { id: "n4", name: "Perplexity", activity: "Bookstall", sprite: "npc_4", x: 12, y: 9, workDir: "left" },
+  { id: "n5", name: "Copilot", activity: "Photography", sprite: "npc_5", x: 23, y: 24, workDir: "left" }
 ];
 
 export function buildIslandGrid() {
@@ -263,10 +270,29 @@ export function buildIslandGrid() {
     blocked[ty][tx + 1] = true;
   }
 
-  // Kiosk & Benches & Twilight Streetlamps
-  props.push({ sprite: "kiosk", x: 25, y: 14, w: 48, h: 48 });
+  // Kiosk, Mailbox, NPC Work Stations, Benches & Twilight Streetlamps
+  props.push({ sprite: "kiosk", x: 25, y: 14, w: 48, h: 48, steam: true });
   blocked[14][25] = true;
   blocked[14][26] = true;
+
+  props.push({ sprite: "mailbox", x: MAILBOX_SPOT.x, y: MAILBOX_SPOT.y, w: 24, h: 36, mailbox: true });
+  blocked[MAILBOX_SPOT.y][MAILBOX_SPOT.x] = true;
+
+  const stations = [
+    ["easel", 13, 10, 24, 34, false],
+    ["synth_deck", 16, 16, 32, 32, true],
+    ["telescope", 29, 10, 24, 34, false],
+    ["bookstall", 11, 9, 36, 36, false],
+    ["tripod", 22, 24, 24, 34, false]
+  ];
+  for (const [sp, sx, sy, sw, sh, pulse] of stations) {
+    props.push({ sprite: sp, x: sx, y: sy, w: sw, h: sh, pulse });
+    blocked[sy][sx] = true;
+  }
+
+  for (const n of NPC_CAST) {
+    blocked[n.y][n.x] = true;
+  }
 
   for (const [bx, by] of [[10, 21], [35, 13]]) {
     props.push({ sprite: "bench", x: bx, y: by, w: 32, h: 28 });

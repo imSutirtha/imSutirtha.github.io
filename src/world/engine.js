@@ -12,6 +12,7 @@ import {
   EASTER_EGGS,
   findTilePath,
   LANDMARKS,
+  MAILBOX_SPOT,
   MAP_COLS,
   MAP_ROWS,
   TILE_SIZE,
@@ -115,8 +116,12 @@ export class WorldEngine {
         const riding = this.entities.toggleRide();
         this.ui.onModeChange?.(riding);
       } else if (lower === "p") {
-        this.entities.patCompanions();
-        this.ui.flashTip?.("Coco & Dodo are loving the pats!");
+        const res = this.entities.patCompanions();
+        this.ui.flashTip?.(
+          res?.dancing
+            ? "Coco & Dodo are dancing around you! ♪"
+            : `Coco & Dodo loved that! (${res?.patCount ?? 1}/${res?.needed ?? 3} to Dance)`
+        );
       } else if (lower === "enter" || lower === " ") {
         this.interactCurrent();
       }
@@ -139,7 +144,12 @@ export class WorldEngine {
       const sx = Math.floor(this.entities.player.x / TILE_SIZE);
       const sy = Math.floor(this.entities.player.y / TILE_SIZE);
 
-      // Direct tap inside nearby landmark doorway triggers it cleanly
+      // Direct tap inside nearby landmark doorway or mailbox triggers path right beside it
+      if (tx === MAILBOX_SPOT.x && ty === MAILBOX_SPOT.y) {
+        const path = findTilePath(this.blocked, sx, sy, MAILBOX_SPOT.x + 1, MAILBOX_SPOT.y);
+        this.entities.setPath(path);
+        return;
+      }
       const tappedLM = LANDMARKS.find(l => tx >= l.x && tx < l.x + 4 && ty >= l.y && ty < l.y + 3);
       if (tappedLM) {
         const path = findTilePath(this.blocked, sx, sy, tappedLM.doorX, tappedLM.doorY);
@@ -170,13 +180,15 @@ export class WorldEngine {
   }
 
   patPets() {
-    this.entities.patCompanions();
+    return this.entities.patCompanions();
   }
 
   interactCurrent() {
     if (!this.activeTarget) return;
     if (this.activeTarget.kind === "landmark") {
       this.modals.openLandmark(this.activeTarget.ref.id, this.ui.onExitWorld);
+    } else if (this.activeTarget.kind === "mailbox") {
+      this.modals.openMailbox();
     } else if (this.activeTarget.kind === "egg") {
       this.modals.openEasterEgg(this.activeTarget.ref);
     } else if (this.activeTarget.kind === "pier") {
@@ -205,6 +217,14 @@ export class WorldEngine {
       if (Math.hypot(dx, dy) <= 50) {
         found = { kind: "landmark", ref: lm, label: `Enter ${lm.title}` };
         break;
+      }
+    }
+
+    if (!found) {
+      const mdx = (MAILBOX_SPOT.x * TILE_SIZE + 16) - x;
+      const mdy = (MAILBOX_SPOT.y * TILE_SIZE + 16) - y;
+      if (Math.hypot(mdx, mdy) <= 46) {
+        found = { kind: "mailbox", ref: MAILBOX_SPOT, label: "Open Mailbox · Get In Touch" };
       }
     }
 
@@ -314,6 +334,26 @@ export class WorldEngine {
       ctx.restore();
     }
 
+    // Discovery spot subtle ground shimmer & floating ✦ beacon
+    for (const egg of EASTER_EGGS) {
+      const ex = egg.x * TILE_SIZE + 16;
+      const ey = egg.y * TILE_SIZE + 16;
+      const foundEgg = this.modals.stamps?.has(egg.id);
+      const pulse = 0.45 + 0.4 * Math.sin(this.clock * 3.5 + egg.x);
+      ctx.save();
+      ctx.strokeStyle = foundEgg ? "rgba(52, 211, 153, 0.45)" : `rgba(250, 204, 21, ${pulse.toFixed(2)})`;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.ellipse(ex, ey + 5, 9, 4.5, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = foundEgg ? "rgba(110, 231, 183, 0.75)" : "#fde047";
+      ctx.font = "700 10px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("✦", ex, ey - 8 + Math.sin(this.clock * 3 + egg.y) * 2.5);
+      ctx.restore();
+    }
+
     // Y-Sorted Actors, Props & Landmark Buildings
     const renderList = [];
 
@@ -354,6 +394,28 @@ export class WorldEngine {
             ctx.fill();
           }
           this.drawEnv(p.sprite, px, py, p.w, p.h);
+          if (p.steam) {
+            const sy = (this.clock * 14) % 12;
+            ctx.fillStyle = `rgba(248, 250, 252, ${(0.55 - sy / 22).toFixed(2)})`;
+            ctx.beginPath();
+            ctx.arc(px + 24 + Math.sin(this.clock * 4) * 2, py + 18 - sy, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          if (p.pulse) {
+            const pGlow = 0.22 + 0.18 * Math.sin(this.clock * 6);
+            ctx.fillStyle = `rgba(56, 189, 248, ${pGlow.toFixed(2)})`;
+            ctx.fillRect(px + 5, py + 11, 21, 4);
+          }
+          if (p.mailbox) {
+            ctx.fillStyle = "rgba(79, 70, 229, 0.88)";
+            ctx.beginPath();
+            ctx.roundRect(px - 4, py - 14, 32, 12, 6);
+            ctx.fill();
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "700 7px Manrope, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("MAIL", px + 12, py - 5.5);
+          }
         }
       });
     }
@@ -370,12 +432,19 @@ export class WorldEngine {
       renderList.push({
         sortY: npc.py,
         draw: () => {
-          const f = npc.waitTimer > 0 ? 0 : Math.floor(npc.animPhase) % 3;
-          this.drawChar(npc.sprite, npc.dir, f, npc.px, npc.py);
-          ctx.fillStyle = "rgba(15, 23, 42, 0.65)";
-          ctx.font = "600 7.5px Manrope, sans-serif";
+          const f = Math.floor(npc.animPhase) % 2;
+          const bob = f === 1 ? -1 : 0;
+          this.drawChar(npc.sprite, npc.dir, f, npc.px, npc.py + bob);
+          ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+          const tag = `${npc.name} · ${npc.activity}`;
+          const tw = tag.length * 4.5 + 12;
+          ctx.beginPath();
+          ctx.roundRect(npc.px - tw / 2, npc.py - 50, tw, 12, 6);
+          ctx.fill();
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "600 7px Manrope, sans-serif";
           ctx.textAlign = "center";
-          ctx.fillText(npc.name, npc.px, npc.py - 38);
+          ctx.fillText(tag, npc.px, npc.py - 41.5);
         }
       });
     }
@@ -419,14 +488,14 @@ export class WorldEngine {
     renderList.sort((a, b) => a.sortY - b.sortY);
     for (const item of renderList) item.draw();
 
-    // Floating pat hearts
+    // Floating pat hearts & dance music notes
     for (const h of this.entities.hearts) {
       ctx.save();
       ctx.globalAlpha = Math.max(0, Math.min(1, h.life));
-      ctx.fillStyle = "#f43f5e";
+      ctx.fillStyle = h.color || "#f43f5e";
       ctx.font = "700 11px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("♥", h.x, h.y);
+      ctx.fillText(h.glyph || "♥", h.x, h.y);
       ctx.restore();
     }
 

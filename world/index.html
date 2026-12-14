@@ -18,31 +18,64 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&icon_names=arrow_back,favorite,light_mode,map,mode_night,pets,two_wheeler,volume_off,volume_up" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&icon_names=arrow_back,favorite,help,light_mode,map,mode_night,pets,two_wheeler,volume_off,volume_up" />
 
   <link rel="stylesheet" href="../src/styles/tokens.css" />
   <link rel="stylesheet" href="../src/styles/sections.css" />
+  <link rel="stylesheet" href="../src/styles/glass-nav.css" />
   <link rel="stylesheet" href="../src/styles/world.css" />
 </head>
 
 <body oncontextmenu="return false">
+  <!-- Optical Liquid-Glass Refraction Filters for World HUD & Controls -->
+  <svg class="lg-svg-filters" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;">
+    <defs>
+      <filter id="liquid-glass-worldbar" x="-6%" y="-14%" width="112%" height="128%" color-interpolation-filters="sRGB">
+        <feImage id="lgDispWorldBar" x="0%" y="0%" width="100%" height="100%" preserveAspectRatio="none" result="disp" />
+        <feDisplacementMap in="SourceGraphic" in2="disp" scale="20" xChannelSelector="R" yChannelSelector="G" result="refR" />
+        <feDisplacementMap in="SourceGraphic" in2="disp" scale="14" xChannelSelector="R" yChannelSelector="G" result="refG" />
+        <feDisplacementMap in="SourceGraphic" in2="disp" scale="9" xChannelSelector="R" yChannelSelector="G" result="refB" />
+        <feColorMatrix in="refR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanR" />
+        <feColorMatrix in="refG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanG" />
+        <feColorMatrix in="refB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="chanB" />
+        <feBlend in="chanR" in2="chanG" mode="screen" result="rg" />
+        <feBlend in="rg" in2="chanB" mode="screen" result="dispersed" />
+        <feComposite in="dispersed" in2="SourceGraphic" operator="in" />
+      </filter>
+      <filter id="liquid-glass-worldpill" x="-10%" y="-16%" width="120%" height="132%" color-interpolation-filters="sRGB">
+        <feImage id="lgDispWorldPill" x="0%" y="0%" width="100%" height="100%" preserveAspectRatio="none" result="disp" />
+        <feDisplacementMap in="SourceGraphic" in2="disp" scale="14" xChannelSelector="R" yChannelSelector="G" result="refR" />
+        <feDisplacementMap in="SourceGraphic" in2="disp" scale="10" xChannelSelector="R" yChannelSelector="G" result="refG" />
+        <feDisplacementMap in="SourceGraphic" in2="disp" scale="6" xChannelSelector="R" yChannelSelector="G" result="refB" />
+        <feColorMatrix in="refR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanR" />
+        <feColorMatrix in="refG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanG" />
+        <feColorMatrix in="refB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="chanB" />
+        <feBlend in="chanR" in2="chanG" mode="screen" result="rg" />
+        <feBlend in="rg" in2="chanB" mode="screen" result="dispersed" />
+        <feComposite in="dispersed" in2="SourceGraphic" operator="in" />
+      </filter>
+    </defs>
+  </svg>
   <div class="world-shell">
     <!-- 1. Floating Liquid-Glass Top HUD -->
     <header class="world-topbar">
       <div class="world-hud-group">
-        <button type="button" class="world-hud-pill" id="exitWorldBtn" aria-label="Return to Professional Portfolio">
+        <button type="button" class="world-hud-pill world-glass" id="exitWorldBtn" aria-label="Return to Professional Portfolio">
           <span class="material-symbols-outlined" style="font-size:18px;">arrow_back</span>
           <span>Portfolio</span>
         </button>
-        <span class="world-hud-pill mono" id="worldModePill">Mode · Walking</span>
+        <span class="world-hud-pill world-glass mono" id="worldModePill">Mode · Walking</span>
       </div>
 
       <div class="world-hud-group">
-        <span class="world-hud-pill mono" id="stampCount">0 / 8 Discovered</span>
-        <button type="button" class="world-ico-btn" id="worldSoundBtn" title="Toggle Ambient Sound" aria-label="Toggle Sound">
+        <button type="button" class="world-hud-pill world-glass mono" id="stampCount" title="View Island Passport &amp; Hidden Spot Hints" style="cursor:pointer;">0 / 8 Discovered</button>
+        <button type="button" class="world-ico-btn world-glass" id="worldHelpBtn" title="Controls &amp; Island Guide [?]" aria-label="Controls and Island Guide">
+          <span class="material-symbols-outlined" style="font-size:18px;">help</span>
+        </button>
+        <button type="button" class="world-ico-btn world-glass" id="worldSoundBtn" title="Toggle Ambient &amp; Typing Sound" aria-label="Toggle Sound">
           <span class="material-symbols-outlined" id="worldSoundIco" style="font-size:18px;">volume_off</span>
         </button>
-        <button type="button" class="world-ico-btn" id="worldThemeBtn" title="Toggle Light or Dark Atmosphere" aria-label="Toggle Theme">
+        <button type="button" class="world-ico-btn world-glass" id="worldThemeBtn" title="Toggle Light or Dark Atmosphere" aria-label="Toggle Theme">
           <span class="material-symbols-outlined" id="worldThemeIco" style="font-size:18px;">mode_night</span>
         </button>
       </div>
@@ -52,12 +85,20 @@
     <main class="world-stage-wrap">
       <canvas id="worldCanvas" aria-label="Interactive dusk island map where Sutirtha, Buddz, Coco and Dodo explore"></canvas>
 
+      <div class="world-controls-strip world-glass" id="worldControlsStrip" aria-label="Quick controls">
+        <span><kbd>WASD</kbd> / <kbd>Arrows</kbd> / <kbd>Click</kbd> Move</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>R</kbd> Ride Buddz</span>
+        <span><kbd>P</kbd> Pat Coco &amp; Dodo (3× Dance)</span>
+        <button type="button" class="world-strip-close" id="worldHintClose" aria-label="Hide controls bar">×</button>
+      </div>
+
       <button type="button" class="world-prompt" id="worldPrompt" aria-live="polite">
         <span id="worldPromptLabel">Enter Landmark</span>
         <kbd>Enter</kbd>
       </button>
 
-      <section class="npc-dialog" id="npcDialog" aria-live="polite">
+      <section class="npc-dialog world-glass" id="npcDialog" aria-live="polite">
         <div class="npc-dialog-head">
           <span id="npcDialogTopic">Topic</span>
           <div style="display:flex;align-items:center;gap:10px;">
@@ -71,12 +112,13 @@
 
     <!-- 3. Bottom Fast-Travel Pills + Desktop Action Buttons + Mobile Touch D-Pad -->
     <footer class="world-bottombar">
-      <nav class="world-warp-pills" aria-label="Fast travel between island districts">
+      <nav class="world-warp-pills world-glass" aria-label="Fast travel between island districts">
         <button type="button" class="world-warp-btn" data-landmark="guildhall">Guildhall</button>
         <button type="button" class="world-warp-btn" data-landmark="arcade">Project Arcade</button>
         <button type="button" class="world-warp-btn" data-landmark="observatory">Observatory</button>
         <button type="button" class="world-warp-btn" data-landmark="chill">Chill Zone</button>
         <button type="button" class="world-warp-btn" data-landmark="beacon">Beacon Pier</button>
+        <button type="button" class="world-warp-btn" data-landmark="mailbox">Mailbox</button>
       </nav>
 
       <div class="world-action-cluster desktop-only">
@@ -84,7 +126,7 @@
           <span class="material-symbols-outlined" style="font-size:16px;">two_wheeler</span>
           <span>Ride Buddz [R]</span>
         </button>
-        <button type="button" class="world-act-btn" data-act="pat">
+        <button type="button" class="world-act-btn world-glass" data-act="pat">
           <span class="material-symbols-outlined" style="font-size:16px;">pets</span>
           <span>Pat Coco &amp; Dodo [P]</span>
         </button>
@@ -92,21 +134,21 @@
 
       <div class="touch-deck">
         <div class="dpad-grid" aria-label="Movement controls">
-          <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Walk up">▲</button>
-          <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Walk left">◀</button>
-          <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Walk down">▼</button>
-          <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Walk right">▶</button>
+          <button type="button" class="dpad-btn world-glass dpad-up" data-dir="up" aria-label="Walk up">▲</button>
+          <button type="button" class="dpad-btn world-glass dpad-left" data-dir="left" aria-label="Walk left">◀</button>
+          <button type="button" class="dpad-btn world-glass dpad-down" data-dir="down" aria-label="Walk down">▼</button>
+          <button type="button" class="dpad-btn world-glass dpad-right" data-dir="right" aria-label="Walk right">▶</button>
         </div>
         <div class="mobile-act-grid">
           <button type="button" class="world-act-btn primary" data-act="ride">
             <span class="material-symbols-outlined" style="font-size:15px;">two_wheeler</span>
             <span>Ride Buddz</span>
           </button>
-          <button type="button" class="world-act-btn" data-act="pat">
+          <button type="button" class="world-act-btn world-glass" data-act="pat">
             <span class="material-symbols-outlined" style="font-size:15px;">favorite</span>
             <span>Pat Companions</span>
           </button>
-          <button type="button" class="world-act-btn" data-act="use" style="grid-column:span 2;">
+          <button type="button" class="world-act-btn world-glass" data-act="use" style="grid-column:span 2;">
             <span class="material-symbols-outlined" style="font-size:15px;">map</span>
             <span>Inspect / Enter Nearby</span>
           </button>

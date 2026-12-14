@@ -62,17 +62,19 @@ export class WorldEntities {
 
     this.pathQueue = [];
     this.hearts = [];
+    this.patCount = 0;
+    this.danceTimer = 0;
+    this.dancePhase = 0;
+    this.danceSparkTimer = 0;
     this.topicDeck = shuffleIndices(NPC_TOPICS.length);
 
     this.npcs = NPC_CAST.map((cfg, idx) => ({
       ...cfg,
       px: cfg.x * TILE_SIZE + 16,
       py: cfg.y * TILE_SIZE + 16,
-      dir: "down",
-      routeIdx: 1,
-      waitTimer: 0.6 + idx * 0.35,
-      talkCooldown: 0,
-      animPhase: idx * 0.4
+      dir: cfg.workDir || "down",
+      inContact: false,
+      animPhase: idx * 0.65
     }));
   }
 
@@ -112,6 +114,30 @@ export class WorldEntities {
   }
 
   patCompanions() {
+    this.patCount += 1;
+    const triggeredDance = this.patCount >= 3;
+
+    if (triggeredDance) {
+      this.patCount = 0;
+      this.danceTimer = 5.2;
+      this.dancePhase = 0;
+      this.coco.patTimer = 5.2;
+      this.dodo.patTimer = 5.2;
+      for (let i = 0; i < 8; i++) {
+        this.hearts.push({
+          x: this.player.x + (Math.random() - 0.5) * 44,
+          y: this.player.y - 14 - Math.random() * 14,
+          vx: (Math.random() - 0.5) * 26,
+          vy: -30 - Math.random() * 16,
+          life: 1.25 + Math.random() * 0.4,
+          glyph: i % 2 === 0 ? "♪" : "♥",
+          color: i % 2 === 0 ? "#818cf8" : "#f43f5e"
+        });
+      }
+      worldSound.playDance?.();
+      return { dancing: true, patCount: 3, needed: 3 };
+    }
+
     this.coco.patTimer = 1.65;
     this.dodo.patTimer = 1.65;
     for (const pet of [this.coco, this.dodo]) {
@@ -121,11 +147,14 @@ export class WorldEntities {
           y: pet.y - 14 - Math.random() * 6,
           vx: (Math.random() - 0.5) * 18,
           vy: -26 - Math.random() * 14,
-          life: 1.05 + Math.random() * 0.35
+          life: 1.05 + Math.random() * 0.35,
+          glyph: "♥",
+          color: "#f43f5e"
         });
       }
     }
     worldSound.playPat();
+    return { dancing: false, patCount: this.patCount, needed: 3 };
   }
 
   nextTopic() {
@@ -211,9 +240,30 @@ export class WorldEntities {
       this.player.animPhase = 0;
     }
 
-    // Companion smooth following & pat celebration timers
-    this.updateCompanion(this.coco, 7, -14, 6, dt);
-    this.updateCompanion(this.dodo, 14, 15, 8, dt);
+    // Companion orbit-dance mode (after 3 pats) or smooth breadcrumb following
+    if (this.danceTimer > 0) {
+      this.danceTimer = Math.max(0, this.danceTimer - dt);
+      this.dancePhase += dt * 4.6;
+      this.danceSparkTimer += dt;
+      this.updateDancingCompanion(this.coco, this.dancePhase, dt);
+      this.updateDancingCompanion(this.dodo, this.dancePhase + Math.PI, dt);
+      if (this.danceSparkTimer >= 0.32) {
+        this.danceSparkTimer = 0;
+        const src = Math.random() > 0.5 ? this.coco : this.dodo;
+        this.hearts.push({
+          x: src.x + (Math.random() - 0.5) * 12,
+          y: src.y - 16,
+          vx: (Math.random() - 0.5) * 16,
+          vy: -26,
+          life: 0.95,
+          glyph: Math.random() > 0.4 ? "♪" : "♥",
+          color: Math.random() > 0.4 ? "#38bdf8" : "#f43f5e"
+        });
+      }
+    } else {
+      this.updateCompanion(this.coco, 7, -14, 6, dt);
+      this.updateCompanion(this.dodo, 14, 15, 8, dt);
+    }
 
     // Floating heart particles
     for (let i = this.hearts.length - 1; i >= 0; i--) {
@@ -224,36 +274,39 @@ export class WorldEntities {
       if (h.life <= 0) this.hearts.splice(i, 1);
     }
 
-    // Autonomous NPC patrolling & activity pauses
+    // Stationary AI NPCs working at their stalls/stations (turn to Sutirtha on contact)
     for (const npc of this.npcs) {
-      if (npc.talkCooldown > 0) npc.talkCooldown = Math.max(0, npc.talkCooldown - dt);
-      if (npc.waitTimer > 0) {
-        npc.waitTimer -= dt;
-        npc.animPhase = 0;
-        continue;
+      npc.animPhase += dt * 3.0;
+      const dist = Math.hypot(this.player.x - npc.px, this.player.y - npc.py);
+      if (dist >= 62) {
+        npc.inContact = false;
       }
-      const wp = npc.route[npc.routeIdx];
-      const tx = wp[0] * TILE_SIZE + 16;
-      const ty = wp[1] * TILE_SIZE + 16;
-      const vx = tx - npc.px;
-      const vy = ty - npc.py;
-      const dist = Math.hypot(vx, vy);
-      if (dist < 4) {
-        npc.routeIdx = (npc.routeIdx + 1) % npc.route.length;
-        npc.waitTimer = 1.9 + Math.random() * 1.4;
-        npc.dir = "down";
+      if (dist < 58) {
+        const vx = this.player.x - npc.px;
+        const vy = this.player.y - npc.py;
+        if (Math.abs(vx) >= Math.abs(vy)) npc.dir = vx >= 0 ? "right" : "left";
+        else npc.dir = vy >= 0 ? "down" : "up";
       } else {
-        const step = 44 * dt;
-        npc.px += (vx / dist) * step;
-        npc.py += (vy / dist) * step;
-        npc.animPhase += dt * 5.2;
-        if (Math.abs(vx) >= Math.abs(vy)) {
-          npc.dir = vx >= 0 ? "right" : "left";
-        } else {
-          npc.dir = vy >= 0 ? "down" : "up";
-        }
+        npc.dir = npc.workDir || "down";
       }
     }
+  }
+
+  updateDancingCompanion(pet, angle, dt) {
+    if (pet.patTimer > 0) pet.patTimer = Math.max(0, pet.patTimer - dt);
+    const radiusX = 30;
+    const radiusY = 20;
+    const tx = this.player.x + Math.cos(angle) * radiusX;
+    const ty = this.player.y + Math.sin(angle) * radiusY + 4;
+    const vx = tx - pet.x;
+    const vy = ty - pet.y;
+    pet.x += vx * Math.min(1, dt * 12);
+    pet.y += vy * Math.min(1, dt * 12);
+    pet.phase += dt * 14;
+    const tangentX = -Math.sin(angle);
+    const tangentY = Math.cos(angle);
+    if (Math.abs(tangentX) >= Math.abs(tangentY)) pet.dir = tangentX >= 0 ? "right" : "left";
+    else pet.dir = tangentY >= 0 ? "down" : "up";
   }
 
   updateCompanion(pet, trailIdx, offsetX, offsetY, dt) {
@@ -278,9 +331,9 @@ export class WorldEntities {
 
   findTriggeredNPC() {
     for (const npc of this.npcs) {
-      if (npc.talkCooldown > 0) continue;
-      if (Math.hypot(this.player.x - npc.px, this.player.y - npc.py) < 36) {
-        npc.talkCooldown = 6.0;
+      if (npc.inContact) continue;
+      if (Math.hypot(this.player.x - npc.px, this.player.y - npc.py) < 46) {
+        npc.inContact = true;
         return npc;
       }
     }
