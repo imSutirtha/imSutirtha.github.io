@@ -8,28 +8,43 @@ on:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    if: ${{ secrets.GOATCOUNTER_API_TOKEN != '' && vars.GOATCOUNTER_SITE_CODE != '' && vars.STATS_GIST_ID != '' && secrets.GIST_TOKEN != '' }}
+    if: ${{ vars.GOATCOUNTER_SITE_CODE != '' && vars.STATS_GIST_ID != '' }}
     steps:
       - name: Fetch All-Time and 30-Day Visitor Stats from GoatCounter
+        env:
+          GOATCOUNTER_API_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
+          GOATCOUNTER_SITE_CODE: ${{ vars.GOATCOUNTER_SITE_CODE }}
         run: |
+          if [ -z "$GOATCOUNTER_API_TOKEN" ]; then
+            echo "GOATCOUNTER_API_TOKEN secret is not set; skipping sync."
+            exit 0
+          fi
           END_DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ)
           START_30D=$(date -u -d "30 days ago" +%Y-%m-%dT%H:%M:%SZ)
           RES_ALL=$(curl -sf -H "Content-Type: application/json" \
-            -H "Authorization: Bearer ${{ secrets.GOATCOUNTER_API_TOKEN }}" \
-            "https://${{ vars.GOATCOUNTER_SITE_CODE }}.goatcounter.com/api/v0/stats/total?start=2025-01-01T00:00:00Z&end=${END_DATE}")
+            -H "Authorization: Bearer ${GOATCOUNTER_API_TOKEN}" \
+            "https://${GOATCOUNTER_SITE_CODE}.goatcounter.com/api/v0/stats/total?start=2025-01-01T00:00:00Z&end=${END_DATE}")
           RES_30D=$(curl -sf -H "Content-Type: application/json" \
-            -H "Authorization: Bearer ${{ secrets.GOATCOUNTER_API_TOKEN }}" \
-            "https://${{ vars.GOATCOUNTER_SITE_CODE }}.goatcounter.com/api/v0/stats/total?start=${START_30D}&end=${END_DATE}")
+            -H "Authorization: Bearer ${GOATCOUNTER_API_TOKEN}" \
+            "https://${GOATCOUNTER_SITE_CODE}.goatcounter.com/api/v0/stats/total?start=${START_30D}&end=${END_DATE}")
           ALL_TIME=$(echo "$RES_ALL" | jq -r '.total // 0')
           LAST_30D=$(echo "$RES_30D" | jq -r '.total // 0')
           echo "{\"allTimeVisitors\":${ALL_TIME},\"last30dVisitors\":${LAST_30D},\"updatedAt\":\"${END_DATE}\"}" > stats.json
           cat stats.json
 
       - name: Push Cached Stats to Public Gist
+        env:
+          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+          STATS_GIST_ID: ${{ vars.STATS_GIST_ID }}
         run: |
+          if [ -z "$GIST_TOKEN" ] || [ ! -f stats.json ]; then
+            echo "Skipping Gist update."
+            exit 0
+          fi
           CONTENT=$(jq -Rs . < stats.json)
           curl -sf -X PATCH \
             -H "Accept: application/vnd.github+json" \
-            -H "Authorization: Bearer ${{ secrets.GIST_TOKEN }}" \
-            "https://api.github.com/gists/${{ vars.STATS_GIST_ID }}" \
-            -d "{\"files\":{\"stats.json\":{\"content\":${CONTENT}}}}"
+            -H "Authorization: Bearer ${GIST_TOKEN}" \
+            "https://api.github.com/gists/${STATS_GIST_ID}" \
+            -d "{\"files\":{\"stats.json\":{\"content\":${CONTENT}}}}" > /dev/null
+          echo "Updated Gist ${STATS_GIST_ID} successfully."
