@@ -2,7 +2,7 @@
 
 <br />
 
-<img src="assets/og-preview.jpg" alt="Liquid Glass Developer Portfolio & Little World — Live Demo Preview" width="840" />
+<img src="assets/readme-showcase.webp" alt="Liquid Glass Developer Portfolio & Little World — Live Animated Walkthrough" width="840" />
 
 <br />
 
@@ -154,6 +154,7 @@ Visitor Browser (/)
 │   ├── cv/Sutirtha_Guha_Majumder.pdf   # Single-source downloadable CV PDF (referenced by SITE_CONFIG.cvSrc)
 │   ├── icons/tech-sprite.svg           # Self-hosted CC0 Simple Icons SVG symbol sprite sheet (23 symbols)
 │   ├── og-preview.jpg                  # 1200×630 Open Graph / WhatsApp / LinkedIn share preview
+│   ├── readme-showcase.webp            # Curated 16:9 animated WebP walkthrough rendered in README.md
 │   ├── profile/
 │   │   ├── avatar.png                  # Single-source portrait auto-cropped across circular favicons, nav & orbit
 │   │   └── yt-banner.jpg               # Gaming channel banner displayed in "Life Outside the Editor"
