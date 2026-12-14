@@ -9,6 +9,9 @@
 import { MAP_COLS, MAP_ROWS, NPC_CAST, NPC_TOPICS, TILE_SIZE } from "./mapData.js";
 import { worldSound } from "./audio.js";
 
+const TOPIC_COOLDOWN = 20;
+const TOPIC_HIST_KEY = "sgm-world-topic-history";
+
 function shuffleIndices(n) {
   const arr = Array.from({ length: n }, (_, i) => i);
   for (let i = arr.length - 1; i > 0; i--) {
@@ -66,7 +69,15 @@ export class WorldEntities {
     this.danceTimer = 0;
     this.dancePhase = 0;
     this.danceSparkTimer = 0;
-    this.topicDeck = shuffleIndices(NPC_TOPICS.length);
+    try {
+      this.recentTopics = JSON.parse(localStorage.getItem(TOPIC_HIST_KEY) || "[]")
+        .filter(n => Number.isInteger(n) && n >= 0 && n < NPC_TOPICS.length)
+        .slice(-TOPIC_COOLDOWN);
+    } catch {
+      this.recentTopics = [];
+    }
+    const blockedSet = new Set(this.recentTopics);
+    this.topicDeck = shuffleIndices(NPC_TOPICS.length).filter(i => !blockedSet.has(i));
 
     this.npcs = NPC_CAST.map((cfg, idx) => ({
       ...cfg,
@@ -159,9 +170,21 @@ export class WorldEntities {
 
   nextTopic() {
     if (!this.topicDeck.length) {
-      this.topicDeck = shuffleIndices(NPC_TOPICS.length);
+      const blockedSet = new Set(this.recentTopics);
+      this.topicDeck = shuffleIndices(NPC_TOPICS.length).filter(i => !blockedSet.has(i));
+      if (!this.topicDeck.length) {
+        this.topicDeck = shuffleIndices(NPC_TOPICS.length);
+      }
     }
-    return NPC_TOPICS[this.topicDeck.pop()];
+    const picked = this.topicDeck.pop();
+    this.recentTopics.push(picked);
+    if (this.recentTopics.length > TOPIC_COOLDOWN) {
+      this.recentTopics.shift();
+    }
+    try {
+      localStorage.setItem(TOPIC_HIST_KEY, JSON.stringify(this.recentTopics));
+    } catch (_) {}
+    return NPC_TOPICS[picked];
   }
 
   setPath(path) {

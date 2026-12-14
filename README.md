@@ -87,7 +87,7 @@ Launched from the floating bottom-left Liquid Glass CTA (`worldPortal.module.js`
 | **Explore Island** | `W A S D` / `Arrow Keys` / `Click Map` | On-screen **D-Pad** / **Tap Map** | Smooth movement & BFS click-to-path auto-navigation around obstacles |
 | **Ride / Park Buddz** | `R` key or **Ride Buddz [R]** pill | **Ride Buddz** button | Toggle between walking and faster cruising on **Buddz** (with headlamp halo glow) |
 | **Pat & Dance** | `P` key or **Pat Coco & Dodo [P]** pill | **Pat Companions** button | Give **Coco** & **Dodo** happy hops & hearts (`♥`); **3 pats** triggers a circular orbit dance (`♪`) |
-| **Talk to Neighbors** | Walk near any AI station | D-Pad / tap near NPC | Stationary neighbors (**Claude**, **ChatGPT**, **Gemini**, **Grok**, **Perplexity**, **Copilot**) run one-contact, two-turn typewriter chats with typing SFX |
+| **Talk to Neighbors** | Walk near any AI station | D-Pad / tap near NPC | Stationary neighbors (**Claude**, **ChatGPT**, **Gemini**, **Grok**, **Perplexity**, **Copilot**) run one-contact, two-turn typewriter chats from a **100-topic pool (20-turn non-repeat lock)** |
 | **Inspect & Enter** | `Enter` / `Space` / Click prompt | **Inspect / Enter Nearby** button | Enters Landmark buildings, opens the **MAIL** Get In Touch Postbox, or logs **✦ Discovery Spots** |
 | **Guide, Audio & Theme** | Top HUD icons (`?`, Sound, Theme) | Top HUD icons (`?`, Sound, Theme) | Opens **Controls & Interactions**, toggles melodic chimes + SFX (muted by default), or syncs Light/Dark mode |
 
@@ -196,8 +196,8 @@ Visitor Browser (/)
     └── world/
         ├── audio.js                    # Web Audio Dusk chime ambience, UI/dance chimes, step & typing SFX
         ├── engine.js                   # Fixed-step Canvas 2D Y-sorted renderer, fireflies, proximity prompts & input routing
-        ├── entities.js                 # Sutirtha walk/ride physics, Buddz parking, Coco & Dodo breadcrumb/dance & stationary AI NPCs
-        ├── mapData.js                  # 44×30 island tilemap, 5 landmarks, Mailbox, 3 ✦ spots, 6 NPC stations, 10 chat topics & BFS pathfinder
+        ├── entities.js                 # Sutirtha walk/ride physics, Buddz parking, Coco & Dodo dance, 20-turn non-repeat topic lock & AI NPCs
+        ├── mapData.js                  # 44×30 island tilemap, 5 landmarks, Mailbox, 3 ✦ spots, 6 NPC stations, 100 chat topics & BFS pathfinder
         ├── worldMain.js                # /world/ bootstrap, SDF glass refraction, D-pad wiring & two-turn typewriter NPC chat
         └── worldModals.js              # Guildhall, 11-project Arcade, Observatory, Chill Zone, Beacon Pier, Mailbox & Passport drawers
 ```
@@ -230,7 +230,7 @@ Follow these steps in order to customize both `/` and `/world/` cleanly into you
 - [ ] **2. Personalize Config & Timeline:** Edit `personName`, `shortName`, `availability`, `orbitSkills`, `beyondCode`, `email`, `phone`, `githubUrl`, `linkedinUrl`, `tabTitle*`, `greetings`, `cliStacks`, `roles`, and `quotes` in [src/config/site.config.js](src/config/site.config.js) — updates automatically sync across both `/` and `/world/`.
 - [ ] **3. Customize Showcase Projects:** Update project entries, `status`, `techKeys` (matching symbol IDs in `assets/icons/tech-sprite.svg`), static/animated `.webp` banners, and screenshots in [src/data/projects.data.js](src/data/projects.data.js). Keep `surface: "dark"` or `"light"` accurate for nav contrast over cards.
 - [ ] **4. Tailor Primary Copy & Social Metadata:** Update the Hero summary, stat tiles, Production cards, Education entries, GitHub footprint stats, and Open Graph / Twitter meta tags in [index.html](index.html), and replace [assets/og-preview.jpg](assets/og-preview.jpg) (`1200×630`).
-- [ ] **5. Customize `/world/` Sprite Atlas & Lore (Optional):** Replace `assets/world/characters.png` / `environment.png` (matching grid rectangles in `characters.json` / `environment.json`) and personalize the 5 district titles, NPC names/workstations, and 10 randomized chat topics in [src/world/mapData.js](src/world/mapData.js).
+- [ ] **5. Customize `/world/` Sprite Atlas & Lore (Optional):** Replace `assets/world/characters.png` / `environment.png` (matching grid rectangles in `characters.json` / `environment.json`) and personalize the 5 district titles, NPC names/workstations, and the 100 randomized chat topics in [src/world/mapData.js](src/world/mapData.js).
 - [ ] **6. Configure Contact Form Delivery:** Create a free form on [Formspree](https://formspree.io/) and paste your endpoint URL into `contactEndpoint` inside [src/config/site.config.js](src/config/site.config.js) (powers both the main contact form and `/world/` Mailbox). Leave `""` to use the built-in `mailto:` fallback.
 - [ ] **7. Enable Cookie-Free Visitor Analytics (Optional):**
   - Sign up for a free site at [GoatCounter](https://www.goatcounter.com/) and create a public GitHub Gist containing `{"allTimeVisitors":0,"last30dVisitors":0,"updatedAt":""}`.
