@@ -176,7 +176,7 @@ export const PROJECTS = [
     surface: "dark",
     img: "assets/projects/ryzenofmac-banner.webp",
     modalImg: "assets/projects/ryzenofmac-banner.webp",
-    modalGif: "assets/projects/ryzenofmac-anim.webp",
+    modalGif: "assets/projects/ryzenofmac-anim.gif",
     desc: "Systems automation guide and developer toolchain for running GPU-accelerated macOS on AMD Ryzen Windows 11 hosts via Reims-Go (Metal 3 → Vulkan over QEMU + WHPX) and MacPorts/OpenCore.",
     highlights: [
       "4-layer architecture bridging Windows 11 Pro host to macOS guest",
